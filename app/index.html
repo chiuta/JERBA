@@ -486,7 +486,7 @@ function sCrackle(pan){if(!S.sound||!AC)return;const t=AC.currentTime;for(let i=
 
 /* ====================== ENGINE ====================== */
 const cv=$('#sky'),ctx=cv.getContext('2d',{alpha:false});
-const PERF=(()=>{const cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4,mob=/Mobi|Android/i.test(navigator.userAgent);const low=mob&&(cores<=4||mem<=3);return{cap:low?3000:mob?5000:(innerWidth*innerHeight>1.5e6?9000:6500),dpr:low?1:Math.min(devicePixelRatio||1,2)}})();
+const PERF=(()=>{const cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4,mob=/Mobi|Android/i.test(navigator.userAgent);const low=mob&&(cores<=4||mem<=3);return{cap:low?3000:mob?5000:(innerWidth*innerHeight>1.5e6?9000:6500),dpr:low?1:Math.min(devicePixelRatio||1,innerWidth*innerHeight>2e6?1.5:2)}})();
 let W=0,H=0,DPR=1;
 function resize(){DPR=PERF.dpr;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);makeStars();makeCity()}
 addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(resize,120)});
@@ -529,7 +529,7 @@ class Rocket{constructor(x,ty,type,col,big){this.type=type;this.col=col;this.big
   draw(){ctx.beginPath();for(let i=0;i<this.trail.length;i++){const[tx,ty]=this.trail[i];i?ctx.lineTo(tx,ty):ctx.moveTo(tx,ty)}ctx.strokeStyle=hsl(40,90,75,.6);ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(this.x,this.y,1.8,0,6.28);ctx.fill()}}
 
 class P{constructor(x,y,vx,vy,col,life,size,kind,opt){this.x=x;this.y=y;this.vx=vx;this.vy=vy;this.col=col;this.life=life;this.max=life;this.size=size;this.kind=kind||'star';this.o=opt||{};this.px=x;this.py=y;this.drag=this.o.drag??.985;this.g=this.o.g??1;this.flick=this.o.flick??0;this.alive=true}
-  step(dt){this.px=this.x;this.py=this.y;this.vx*=Math.pow(this.drag,dt);this.vy*=Math.pow(this.drag,dt);
+  step(dt){this.px=this.x;this.py=this.y;const dg=dt>0.95&&dt<1.05?this.drag:Math.pow(this.drag,dt);this.vx*=dg;this.vy*=dg;
     if(ZEN()){const k=0.00035*this.g*dt;this.vx+=(this.x-W/2)*k;this.vy+=(this.y-H/2)*k}else this.vy+=0.06*S.grav*this.g*dt;
     if(this.o.wiggle){this.vx+=rnd(-.7,.7)*dt;this.vy+=rnd(-.7,.7)*dt}
     if(this.o.fish){const a=Math.atan2(this.vy,this.vx)+Math.sin(this.life*.25)*1.2,sp=Math.max(1.2,Math.hypot(this.vx,this.vy));this.vx=Math.cos(a)*sp;this.vy=Math.sin(a)*sp}
@@ -541,12 +541,15 @@ class P{constructor(x,y,vx,vy,col,life,size,kind,opt){this.x=x;this.y=y;this.vx=
     if(this.o.split&&this.life<this.max*.55&&!this.didSplit){this.didSplit=true;for(let i=0;i<4;i++){const a=i*1.5708+rnd(-.2,.2),sp=rnd(1.2,2.2);parts.push(new P(this.x,this.y,Math.cos(a)*sp,Math.sin(a)*sp,this.col,rnd(25,40),1.5,'star',{drag:.97}))}this.alive=false}
     if(this.o.crack&&this.life<this.max*.5&&Math.random()<.08*dt){parts.push(new P(this.x,this.y,rnd(-1,1),rnd(-1,1),[50,100,90],rnd(3,7),1.8,'flash'));}
     if(this.life<=0||this.y>H+20||(ZEN()&&(this.y<-20||this.x<-20||this.x>W+20)))this.alive=false}
-  draw(){const t=Math.max(0,this.life/this.max);let a=t*t;let[h,s,l]=this.col;if(this.o.chroma)h=(h+(1-t)*160)%360;a=Math.min(1,a*S.glow);
+  draw(){const t=Math.max(0,this.life/this.max);let a=t*t;let[h,s,l]=this.col;if(this.o.chroma)h=(h+(1-t)*160)%360|0;a=Math.min(1,a*S.glow);
     if(this.flick&&Math.sin(this.life*this.flick)<0)a*=.15;
-    if(this.kind==='flash'){ctx.fillStyle=hsl(h,s,95,a);ctx.beginPath();ctx.arc(this.x,this.y,this.size*1.4,0,6.28);ctx.fill();return}
-    const lum=this.kind==='spark'?l:Math.min(100,l+(1-t)*10+t*30);
-    ctx.strokeStyle=hsl(h,s,lum,a);ctx.lineWidth=this.size*(this.kind==='spark'?.7:1)*(0.6+t*.8)*(0.7+S.glow*.3);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(this.px,this.py);ctx.lineTo(this.x,this.y);ctx.stroke();
-    if(t>.6&&this.kind!=='spark'){ctx.fillStyle=hsl(h,s,98,a*.7);ctx.beginPath();ctx.arc(this.x,this.y,this.size*.9,0,6.28);ctx.fill()}}}
+    if(a<.015)return;
+    if(this.kind==='flash'){ctx.globalAlpha=a;ctx.fillStyle=CC(h,s,95);ctx.beginPath();ctx.arc(this.x,this.y,this.size*1.4,0,6.28);ctx.fill();ctx.globalAlpha=1;return}
+    const lum=this.kind==='spark'?l:Math.min(100,(l+(1-t)*10+t*30)|0);
+    ctx.globalAlpha=a;ctx.strokeStyle=CC(h,s,lum);ctx.lineWidth=this.size*(this.kind==='spark'?.7:1)*(0.6+t*.8)*(0.7+S.glow*.3);ctx.beginPath();ctx.moveTo(this.px,this.py);ctx.lineTo(this.x,this.y);ctx.stroke();
+    if(t>.6&&this.kind!=='spark'){ctx.globalAlpha=a*.7;ctx.fillStyle=CC(h,s,98);ctx.beginPath();ctx.arc(this.x,this.y,this.size*.9,0,6.28);ctx.fill()}ctx.globalAlpha=1}}
+/* cached colour strings (no per-frame template literals) */
+const ccache=new Map();function CC(h,s,l){const k=h*100000+s*100+l;let v=ccache.get(k);if(!v){v=`hsl(${h},${s}%,${l}%)`;if(ccache.size>4000)ccache.clear();ccache.set(k,v)}return v}
 
 function explode(r){
   const n0=(r.big?1.5:1)*S.size*Math.min(1.6,W/900);
@@ -648,11 +651,11 @@ function frame(now){
   if(shake>0){shake*=.86;if(shake<.1)shake=0}
   ctx.save();if(S.safe<1){ctx.translate(W*(1-S.safe)/2,H*(1-S.safe)/2);ctx.scale(S.safe,S.safe)}if(shake&&!S.reduced)ctx.translate(rnd(-shake,shake)*.4,rnd(-shake,shake)*.4);
   if(S.stars&&!document.body.classList.contains('cinema')){if(milky){ctx.globalAlpha=Math.min(1,tr*3);ctx.drawImage(milky,0,0);ctx.globalAlpha=1}
-    for(const s of stars){const tw=.35+.65*Math.abs(Math.sin(now/1000*s.s+s.p));ctx.globalAlpha=tw*.9*tr*3;ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill()}
+    for(const s of stars){const tw=.35+.65*Math.abs(Math.sin(now/1000*s.s+s.p));ctx.globalAlpha=tw*.9*tr*3;ctx.fillStyle=s.c;if(s.r<1.1)ctx.fillRect(s.x,s.y,s.r*1.6,s.r*1.6);else{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill()}}
     for(const b of bright){const tw=.55+.45*Math.abs(Math.sin(now/900*b.s+b.p));ctx.globalAlpha=tw*tr*3;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.28);ctx.fill();ctx.strokeStyle=`rgba(255,255,255,${.5*tw})`;ctx.lineWidth=1;const L=b.r*(3+tw*3);ctx.beginPath();ctx.moveTo(b.x-L,b.y);ctx.lineTo(b.x+L,b.y);ctx.moveTo(b.x,b.y-L);ctx.lineTo(b.x,b.y+L);ctx.stroke()}ctx.globalAlpha=1}
   drawAmbience(now,dt);
-  ctx.globalCompositeOperation='lighter';
-  for(const f of flashes){const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,Math.max(W,H)*.6);g.addColorStop(0,hsl(f.col[0],f.col[1],80,f.a));g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);f.a*=.72}
+  ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  for(const f of flashes){if(f.a<.03)continue;const R=Math.min(W,H)*.55;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,R);g.addColorStop(0,hsl(f.col[0],f.col[1],80,f.a));g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(f.x-R,f.y-R,R*2,R*2);f.a*=.72}
   for(let i=flashes.length-1;i>=0;i--)if(flashes[i].a<.01)flashes.splice(i,1);
   if(rockets.length>60)rockets.splice(0,rockets.length-60);for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.step(dt);if(r.alive)r.draw();else rockets.splice(i,1)}
   const cap=S.reduced?1500:PERF.cap;if(parts.length>cap)parts.splice(0,parts.length-cap);
@@ -666,6 +669,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 resize();requestAnimationFrame(frame);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=performance.now()}});
 /* input */
 let downT=0,downXY=null;
 cv.addEventListener('pointerdown',e=>{downT=performance.now();downXY=[e.clientX,e.clientY];idleTouch()});
