@@ -4,7 +4,7 @@
 
 Virtual, realistic and interactive fireworks projected on the ceiling at Rêve-llion 2027 (Voyager I · Citit În, Bucharest) — a single-file offline HTML app with a live Fediverse gallery.
 
-**▶ [jerba.fediverse.ro](https://jerba.fediverse.ro)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
+**▶ [jerba.fediverse.ro/app/](https://jerba.fediverse.ro/app/)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
 
 ## Features
 

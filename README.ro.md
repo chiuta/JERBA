@@ -4,7 +4,7 @@
 
 Focuri de artificii virtuale, realiste și interactive, proiectate pe tavan la Rêve-llion 2027 (Voyager I · Citit În, București) — aplicație offline într-un singur fișier HTML, cu galerie live din Fediverse.
 
-**▶ [jerba.fediverse.ro](https://jerba.fediverse.ro)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
+**▶ [jerba.fediverse.ro/app/](https://jerba.fediverse.ro/app/)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
 
 ## Funcții
 

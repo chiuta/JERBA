@@ -4,7 +4,7 @@
 
 Virtuális, valósághű és interaktív tűzijáték a mennyezeten a Rêve-llion 2027-en (Voyager I · Citit În, Bukarest) — offline, egyetlen HTML-fájlból álló alkalmazás élő Fediverzum-galériával.
 
-**▶ [jerba.fediverse.ro](https://jerba.fediverse.ro)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
+**▶ [jerba.fediverse.ro/app/](https://jerba.fediverse.ro/app/)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
 
 ## Funkciók
 

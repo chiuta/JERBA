@@ -4,7 +4,7 @@
 
 Feux d’artifice virtuels, réalistes et interactifs projetés au plafond du Rêve-llion 2027 (Voyager I · Citit În, Bucarest) — application hors ligne en un seul fichier HTML, avec galerie Fediverse en direct.
 
-**▶ [jerba.fediverse.ro](https://jerba.fediverse.ro)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
+**▶ [jerba.fediverse.ro/app/](https://jerba.fediverse.ro/app/)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
 
 ## Fonctions
 

@@ -4,7 +4,7 @@
 
 Fuegos artificiales virtuales, realistas e interactivos proyectados en el techo en el Rêve-llion 2027 (Voyager I · Citit În, Bucarest) — app sin conexión en un solo archivo HTML, con galería del Fediverso en vivo.
 
-**▶ [jerba.fediverse.ro](https://jerba.fediverse.ro)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
+**▶ [jerba.fediverse.ro/app/](https://jerba.fediverse.ro/app/)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
 
 ## Funciones
 

@@ -4,7 +4,7 @@
 
 Fuochi d’artificio virtuali, realistici e interattivi proiettati sul soffitto al Rêve-llion 2027 (Voyager I · Citit În, Bucarest) — app offline in un solo file HTML, con galleria Fediverse live.
 
-**▶ [jerba.fediverse.ro](https://jerba.fediverse.ro)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
+**▶ [jerba.fediverse.ro/app/](https://jerba.fediverse.ro/app/)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
 
 ## Funzioni
 

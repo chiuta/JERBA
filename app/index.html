@@ -6,8 +6,22 @@
 <title>JERBĂ · Rêve-llion 2027 — artificii virtuale pentru tavan</title>
 <meta name="description" content="Focuri de artificii virtuale, realiste și interactive, proiectate pe tavan la Rêve-llion 2027. Fără fum, fără zgomot, fără risc. Include o galerie live cu artificii din Fediverse.">
 <meta name="theme-color" content="#0b0414">
-<meta property="og:title" content="JERBĂ · Rêve-llion 2027">
-<meta property="og:description" content="Artificii virtuale pentru tavan — realiste, variate, interactive, cu galerie din Fediverse.">
+<link rel="canonical" href="https://jerba.fediverse.ro/app/">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JERBĂ · Rêve-llion 2027">
+<meta property="og:title" content="JERBĂ · Rêve-llion 2027 — artificii virtuale pentru tavan">
+<meta property="og:description" content="Cerul petrecerii, proiectat pe tavan: 16 tipuri de artificii cu fizică reală, sunet, numărătoare inversă la 2027 și galerie live din Fediverse.">
+<meta property="og:url" content="https://jerba.fediverse.ro/app/">
+<meta property="og:image" content="https://jerba.fediverse.ro/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artificii mov, verzi și aurii deasupra Bucureștiului — Rêve-llion 2027">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JERBĂ · Rêve-llion 2027 — artificii virtuale pentru tavan">
+<meta name="twitter:description" content="16 tipuri de artificii cu fizică reală, sunet, numărătoare inversă la 2027 și galerie live din Fediverse.">
+<meta name="twitter:image" content="https://jerba.fediverse.ro/assets/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239b2fa0'/%3E%3Ccircle cx='32' cy='30' r='4' fill='%23f0c020'/%3E%3Cg stroke='%2340c080' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 30V10M32 30l14-14M32 30l-14-14M32 30l20 0M32 30l-20 0M32 30l14 14M32 30l-14 14'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{
@@ -108,8 +122,6 @@ body.hide-ui #hud,body.hide-ui #dock,body.hide-ui #side,body.hide-ui #share,body
 /* Toast, coffee */
 #toast{position:fixed;left:50%;top:14%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--bord);padding:10px 16px;border-radius:12px;z-index:30;opacity:0;transition:opacity .4s;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
-#coffee{position:fixed;right:12px;bottom:max(70px,calc(env(safe-area-inset-bottom) + 64px));z-index:7;display:none}
-#coffee.on{display:inline-flex}
 #midnight{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:4;font-weight:900;font-size:clamp(3rem,16vw,12rem);letter-spacing:.06em;color:#fff;text-shadow:0 0 30px var(--galben),0 0 80px var(--mov);animation:pulse 2s ease-in-out infinite}
 #midnight.on{display:flex}
 @keyframes pulse{50%{transform:scale(1.06)}}
@@ -233,14 +245,13 @@ body.hide-ui #hud,body.hide-ui #dock,body.hide-ui #side,body.hide-ui #share,body
     <h3>JERBĂ</h3>
     <p data-i18n="ab1">Aplicație offline, într-un singur fișier HTML, din portofoliul „fără frontiere”. Motor propriu de particule (fizică reală: gravitație, frecare, scânteiere, dâre), 16 tipuri de artificii, sunet sintetizat local (fără fișiere audio), numărătoare inversă la 2027 și galerie Fediverse.</p>
     <p data-i18n="ab2">Creată pentru Rêve-llion 2027 (Voyager I · Citit În). Licență Apache-2.0. Autor: Alexio.</p>
-    <p><a href="https://buymeacoffee.com/echo.of.the.strings" target="_blank" rel="noopener">☕ Buy Me a Coffee</a> · <a href="https://chiuta.ro" target="_blank" rel="noopener">chiuta.ro</a> · <a href="https://github.com/chiuta/jerba" target="_blank" rel="noopener">GitHub</a></p>
+    <p><a href="https://buymeacoffee.com/echo.of.the.strings" target="_blank" rel="noopener">☕ Buy Me a Coffee</a> · <a href="../" >Prezentare</a> · <a href="https://chiuta.ro" target="_blank" rel="noopener">chiuta.ro</a> · <a href="https://github.com/chiuta/jerba" target="_blank" rel="noopener">GitHub</a></p>
     <p class="note" id="verLine">Versiune: 1.0 · 30 decembrie 2026</p>
   </section>
 </aside>
 
 <div id="lb" role="dialog" aria-modal="true"><button class="btn" id="lbclose" aria-label="Închide">✕</button><div id="lbwrap"></div><div id="lbmeta"></div></div>
 <div id="toast" role="status"></div>
-<a id="coffee" class="btn gold" href="https://buymeacoffee.com/echo.of.the.strings" target="_blank" rel="noopener">☕ <span data-i18n="b_coffee">Dă-mi o cafea</span></a>
 
 <script>
 'use strict';
@@ -464,8 +475,6 @@ function toggleUI(){document.body.classList.toggle('hide-ui')}
 $('#bCeiling').onclick=async()=>{try{await document.documentElement.requestFullscreen?.()}catch(e){}try{if('wakeLock'in navigator){wl=await navigator.wakeLock.request('screen');$('#swWake').setAttribute('aria-checked','true')}}catch(e){}side.classList.remove('open');S.idle=true;$('#swIdle').setAttribute('aria-checked','true');document.body.classList.add('hide-ui');toast(T('ceilingOn'))};
 let idleT=null;function idleTouch(){if(!S.idle)return;document.body.classList.remove('hide-ui');clearTimeout(idleT);idleT=setTimeout(()=>{if(!side.classList.contains('open'))document.body.classList.add('hide-ui')},5000)}
 ['pointermove','pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(S.idle)idleTouch()},{passive:true}));
-/* coffee: after 4 min of use, once per day */
-(()=>{const k='jerba.coffee',last=+localStorage.getItem(k)||0;if(Date.now()-last<86400000)return;setTimeout(()=>{$('#coffee').classList.add('on')},240000);$('#coffee').onclick=()=>{localStorage.setItem(k,Date.now());$('#coffee').classList.remove('on')}})();
 
 /* ====================== FEDIVERSE ====================== */
 let fediLoaded=false,fediImgs=[],cinemaIdx=0,cinemaT=null;
