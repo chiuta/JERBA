@@ -928,7 +928,7 @@ new MutationObserver(()=>{const st=$('#rmStatus').textContent;if(st==='✗'&&roo
 
 /* ====================== EMBED / postMessage API ====================== */
 if(new URLSearchParams(location.search).has('embed')){document.body.classList.add('embed');setAuto(true)}
-if(new URLSearchParams(location.search).has('bg')){document.body.classList.add('bg');S.intensity=/Mobi|Android/i.test(navigator.userAgent)?2:3;S.city=false;if(/Mobi|Android/i.test(navigator.userAgent)){Q=Math.max(Q,1);applyQ()}}
+if(new URLSearchParams(location.search).has('bg')){document.body.classList.add('bg');S.intensity=/Mobi|Android/i.test(navigator.userAgent)?2:3;S.city=false;S.stars=true;S.amb.moon=true;makeStars();if(/Mobi|Android/i.test(navigator.userAgent)){Q=Math.max(Q,1);applyQ()}}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.data||{};try{switch(m.k){
   case 'launch':launch(m.x!=null?m.x*W:undefined,m.y!=null?m.y*H:undefined,TYPES.includes(m.type)?m.type:undefined,!!m.big,Array.isArray(m.col)?m.col:undefined);break;
   case 'prog':if(PROGS[m.p])runProgram(m.p);break;
