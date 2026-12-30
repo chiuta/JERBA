@@ -9,7 +9,9 @@ Focuri de artificii virtuale, realiste și interactive, proiectate pe tavan la R
 ## Funcții
 
 - Motor propriu de particule cu fizică reală (gravitație, frecare, scânteiere, dâre, flash la explozie, cutremur ușor al camerei)
-- 16 tipuri de artificii: bujor, crizantemă, salcie, palmier, inel, inimă, crossette, strobo, glitter, coadă de cal, trosnet, kamuro, Saturn, spirală, pistil dublu, stea
+- 28 de tipuri de artificii: bujor, crizantemă, salcie, palmier, inel, inimă, crossette, strobo, glitter, coadă de cal, trosnet, kamuro, Saturn, spirală, pistil dublu, stea, dalie, cometă, mină, cascadă, albine, peștișori, ploaie de aur, multi-break, zâmbet, roată, cameleon, meteori
+- 6 programe coregrafiate (Valsul, Furtuna, Tricolorul, Romantic, Cosmic, Final 2027), ritm tap-tempo, forme din particule (❤ ★ ☺ ✦ 🎄 🥂 ∞), ambianță (ninsoare, auroră, lună, reflexie în lac)
+- Suprafață Tavan (zenit): rachete de la margini spre centru, fără gravitație, desfacere radială, text rotit spre public, zonă sigură și intensitate luminoasă
 - 8 palete, inclusiv mov/verde/auriu Rêve-llion și tricolorul
 - Interactiv: atingere = lansare în punctul atins, apăsare lungă = explozie mare, tastele 1–9 aleg tipul
 - Artificii-literă: scrie „2027” (sau orice text) din particule
@@ -45,4 +47,4 @@ Apache-2.0 · Autor: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo.o
 
 ---
 
-*Versiune: 1.0 · Ultima actualizare: 30 decembrie 2026*
+*Versiune: 2.0 · Ultima actualizare: 30 decembrie 2026*

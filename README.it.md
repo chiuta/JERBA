@@ -9,7 +9,9 @@ Fuochi d’artificio virtuali, realistici e interattivi proiettati sul soffitto 
 ## Funzioni
 
 - Motore di particelle proprio con fisica reale (gravità, attrito, scintillio, scie, flash, leggero tremolio)
-- 16 tipi: peonia, crisantemo, salice, palma, anello, cuore, crossette, strobo, glitter, coda di cavallo, crepitio, kamuro, Saturno, spirale, doppio pistillo, stella
+- 28 tipi tipi: peonia, crisantemo, salice, palma, anello, cuore, crossette, strobo, glitter, coda di cavallo, crepitio, kamuro, Saturno, spirale, doppio pistillo, stella, dalia, cometa, mina, cascata, api, pesciolini, pioggia d’oro, multi-break, sorriso, ruota, camaleonte, meteore
+- 6 programmi coreografati (Valzer, Tempesta, Tricolore, Romantico, Cosmico, Finale 2027), ritmo tap-tempo, forme di particelle (❤ ★ ☺ ✦ 🎄 🥂 ∞), atmosfera (neve, aurora, luna, riflesso sul lago)
+- Superficie Soffitto (zenit): razzi dai bordi al centro, senza gravità, apertura radiale, testo rivolto al pubblico, zona sicura e luminosità
 - 8 palette, tra cui viola/verde/oro Rêve-llion e il tricolore romeno
 - Interattivo: tocca per lanciare, pressione lunga per una bomba grande, tasti 1–9 per il tipo
 - Fuochi-lettera: scrive “2027” (o qualsiasi testo) in particelle
@@ -45,4 +47,4 @@ Apache-2.0 · Autore: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo.
 
 ---
 
-*Versione: 1.0 · Ultimo aggiornamento: 30 dicembre 2026*
+*Versione: 2.0 · Ultimo aggiornamento: 30 dicembre 2026*

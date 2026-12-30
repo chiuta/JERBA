@@ -9,7 +9,9 @@ Virtual, realistic and interactive fireworks projected on the ceiling at Rêve-l
 ## Features
 
 - Own particle engine with real physics (gravity, drag, sparkle, trails, burst flash, subtle camera shake)
-- 16 firework types: peony, chrysanthemum, willow, palm, ring, heart, crossette, strobe, glitter, horsetail, crackle, kamuro, Saturn, spiral, double pistil, star
+- 28 firework types: peony, chrysanthemum, willow, palm, ring, heart, crossette, strobe, glitter, horsetail, crackle, kamuro, Saturn, spiral, double pistil, star, dahlia, comet, mine, waterfall, bees, fish, time rain, multi-break, smiley, wheel, chameleon, meteors
+- 6 choreographed programmes (Waltz, Storm, Tricolour, Romantic, Cosmic, Finale 2027), tap-tempo rhythm, particle shapes (❤ ★ ☺ ✦ 🎄 🥂 ∞), ambience (snow, aurora, moon, lake reflection)
+- Ceiling (zenith) surface: rockets from the edges to the centre, no gravity, radial spread, text turned to the audience, safe zone and brightness boost
 - 8 palettes, including the Rêve-llion purple/green/gold and the Romanian tricolour
 - Interactive: tap to launch where you touch, long-press for a big shell, keys 1–9 for a type
 - Letter fireworks: writes "2027" (or any text) in particles
@@ -45,4 +47,4 @@ Apache-2.0 · Author: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo.
 
 ---
 
-*Version: 1.0 · Last update: 30 December 2026*
+*Version: 2.0 · Last update: 30 December 2026*

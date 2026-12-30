@@ -9,7 +9,9 @@ Virtuelles, realistisches und interaktives Feuerwerk an der Decke beim Rêve-lli
 ## Funktionen
 
 - Eigene Partikel-Engine mit echter Physik (Schwerkraft, Luftwiderstand, Glitzern, Schweife, Blitz, leichtes Wackeln)
-- 16 Typen: Pfingstrose, Chrysantheme, Weide, Palme, Ring, Herz, Crossette, Strobo, Glitzer, Pferdeschweif, Knistern, Kamuro, Saturn, Spirale, doppelter Pistill, Stern
+- 28 Typen Typen: Pfingstrose, Chrysantheme, Weide, Palme, Ring, Herz, Crossette, Strobo, Glitzer, Pferdeschweif, Knistern, Kamuro, Saturn, Spirale, doppelter Pistill, Stern, Dahlie, Komet, Mine, Wasserfall, Bienen, Fische, Goldregen, Multi-Break, Smiley, Rad, Chamäleon, Meteore
+- 6 choreografierte Programme (Walzer, Sturm, Trikolore, Romantisch, Kosmisch, Finale 2027), Tap-Tempo-Rhythmus, Partikelformen (❤ ★ ☺ ✦ 🎄 🥂 ∞), Ambiente (Schnee, Polarlicht, Mond, Seespiegelung)
+- Deckenfläche (Zenit): Raketen von den Rändern zur Mitte, keine Schwerkraft, radiale Ausbreitung, Text zum Publikum, sichere Zone und Helligkeit
 - 8 Paletten, darunter Lila/Grün/Gold Rêve-llion und die rumänische Trikolore
 - Interaktiv: Antippen zündet, langes Drücken große Bombe, Tasten 1–9 wählen den Typ
 - Buchstaben-Feuerwerk: schreibt „2027“ (oder beliebigen Text) aus Partikeln
@@ -45,4 +47,4 @@ Apache-2.0 · Autor: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo.o
 
 ---
 
-*Version: 1.0 · Letzte Aktualisierung: 30. Dezember 2026*
+*Version: 2.0 · Letzte Aktualisierung: 30. Dezember 2026*

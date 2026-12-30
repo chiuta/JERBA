@@ -45,4 +45,4 @@ Apache-2.0 · Autor: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo.o
 
 ---
 
-*Versão: 1.0 · Última atualização: 30 de dezembro de 2026*
+*Versão: 2.0 · Última atualização: 30 de dezembro de 2026*
