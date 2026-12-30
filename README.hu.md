@@ -11,6 +11,7 @@ Virtuális, valósághű és interaktív tűzijáték a mennyezeten a Rêve-llio
 - Saját részecskemotor valós fizikával (gravitáció, légellenállás, csillogás, csóvák, villanás, enyhe rázkódás)
 - 28 típus: bazsarózsa, krizantém, fűzfa, pálma, gyűrű, szív, crossette, sztrobó, csillám, lófarok, pattogás, kamuro, Szaturnusz, spirál, dupla bibe, csillag, dália, üstökös, akna, vízesés, méhek, halacskák, aranyeső, multi-break, mosoly, kerék, kaméleon, meteorok
 - 6 koreografált program (Keringő, Vihar, Trikolór, Romantikus, Kozmikus, Finálé 2027), tap-tempo ritmus, részecskeformák (❤ ★ ☺ ✦ 🎄 🥂 ∞), hangulat (hóesés, sarki fény, hold, tükröződés)
+- **Közös terem**: a projektor QR-kódot mutat; a vendégek telefonról lépnek be (fiók nélkül) — égre koppintás, színválasztás, ég aláírása, reakciók, „Együtt!” sortűz, programszavazás, rázás/döntés; minden telefon élőben ugyanazt az eget tükrözi. Nyilvános MQTT-bróker vagy saját `?broker=wss://…` útján
 - Mennyezet (zenit) felület: rakéták a szélekről középre, gravitáció nélkül, sugaras szóródás, közönség felé fordított szöveg, biztonságos zóna és fényerő
 - 8 paletta, köztük a Rêve-llion lila/zöld/arany és a román trikolór
 - Interaktív: koppintás indít, hosszú nyomás nagy bomba, 1–9 billentyű választ típust
@@ -47,4 +48,4 @@ Apache-2.0 · Szerző: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo
 
 ---
 
-*Verzió: 2.0 · Utolsó frissítés: 2026. december 30.*
+*Verzió: 3.0 · Utolsó frissítés: 2026. december 30.*

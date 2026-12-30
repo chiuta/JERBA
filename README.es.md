@@ -11,6 +11,7 @@ Fuegos artificiales virtuales, realistas e interactivos proyectados en el techo 
 - Motor de partículas propio con física real (gravedad, rozamiento, destellos, estelas, flash, leve temblor)
 - 28 tipos: peonía, crisantemo, sauce, palmera, anillo, corazón, crossette, estrobo, purpurina, cola de caballo, crepitar, kamuro, Saturno, espiral, doble pistilo, estrella, dalia, cometa, mina, cascada, abejas, pececillos, lluvia de oro, multi-break, sonrisa, rueda, camaleón, meteoros
 - 6 programas coreografiados (Vals, Tormenta, Tricolor, Romántico, Cósmico, Final 2027), ritmo tap-tempo, formas de partículas (❤ ★ ☺ ✦ 🎄 🥂 ∞), ambiente (nieve, aurora, luna, reflejo en el lago)
+- **Sala colaborativa**: el proyector muestra un QR; los invitados entran desde el móvil (sin cuenta) — tocan el cielo, eligen color, firman el cielo, reacciones, salva «¡Juntos!», voto del programa, agitar/inclinar; cada móvil refleja el mismo cielo en vivo. Broker MQTT público o propio vía `?broker=wss://…`
 - Superficie Techo (cénit): cohetes de los bordes al centro, sin gravedad, apertura radial, texto girado al público, zona segura y brillo
 - 8 paletas, incluidas morado/verde/oro Rêve-llion y la tricolor rumana
 - Interactivo: toca para lanzar, pulsación larga para una bomba grande, teclas 1–9 para el tipo
@@ -47,4 +48,4 @@ Apache-2.0 · Autor: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo.o
 
 ---
 
-*Versión: 2.0 · Última actualización: 30 de diciembre de 2026*
+*Versión: 3.0 · Última actualización: 30 de diciembre de 2026*

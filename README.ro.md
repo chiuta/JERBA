@@ -11,6 +11,7 @@ Focuri de artificii virtuale, realiste și interactive, proiectate pe tavan la R
 - Motor propriu de particule cu fizică reală (gravitație, frecare, scânteiere, dâre, flash la explozie, cutremur ușor al camerei)
 - 28 de tipuri de artificii: bujor, crizantemă, salcie, palmier, inel, inimă, crossette, strobo, glitter, coadă de cal, trosnet, kamuro, Saturn, spirală, pistil dublu, stea, dalie, cometă, mină, cascadă, albine, peștișori, ploaie de aur, multi-break, zâmbet, roată, cameleon, meteori
 - 6 programe coregrafiate (Valsul, Furtuna, Tricolorul, Romantic, Cosmic, Final 2027), ritm tap-tempo, forme din particule (❤ ★ ☺ ✦ 🎄 🥂 ∞), ambianță (ninsoare, auroră, lună, reflexie în lac)
+- **Sala colaborativă**: proiectorul arată un cod QR; oaspeții intră de pe telefon (fără cont) — ating cerul, își aleg culoarea, semnează cerul din particule, trimit reacții, salvă comună „Împreună!”, votează programul, scutură/înclină ca să lanseze; toate telefoanele oglindesc live același cer. Broker MQTT public sau propriu via `?broker=wss://…`
 - Suprafață Tavan (zenit): rachete de la margini spre centru, fără gravitație, desfacere radială, text rotit spre public, zonă sigură și intensitate luminoasă
 - 8 palete, inclusiv mov/verde/auriu Rêve-llion și tricolorul
 - Interactiv: atingere = lansare în punctul atins, apăsare lungă = explozie mare, tastele 1–9 aleg tipul
@@ -47,4 +48,4 @@ Apache-2.0 · Autor: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo.o
 
 ---
 
-*Versiune: 2.0 · Ultima actualizare: 30 decembrie 2026*
+*Versiune: 3.0 · Ultima actualizare: 30 decembrie 2026*

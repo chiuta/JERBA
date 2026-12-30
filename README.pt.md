@@ -11,6 +11,7 @@ Fogo de artifício virtual, realista e interativo projetado no teto no Rêve-lli
 - Motor de partículas próprio com física real (gravidade, atrito, cintilação, rastos, flash, leve tremor)
 - 28 tipos: peónia, crisântemo, salgueiro, palmeira, anel, coração, crossette, estroboscópio, brilhos, cauda de cavalo, crepitar, kamuro, Saturno, espiral, pistilo duplo, estrela, dália, cometa, mina, cascata, abelhas, peixinhos, chuva de ouro, multi-break, sorriso, roda, camaleão, meteoros
 - 6 programas coreografados (Valsa, Tempestade, Tricolor, Romântico, Cósmico, Final 2027), ritmo tap-tempo, formas de partículas (❤ ★ ☺ ✦ 🎄 🥂 ∞), ambiente (neve, aurora, lua, reflexo no lago)
+- **Sala colaborativa**: o projetor mostra um QR; os convidados entram do telemóvel (sem conta) — tocam no céu, escolhem cor, assinam o céu, reações, salva «Juntos!», voto do programa, abanar/inclinar; cada telemóvel espelha o mesmo céu ao vivo. Broker MQTT público ou próprio via `?broker=wss://…`
 - Superfície Teto (zénite): foguetes das bordas para o centro, sem gravidade, abertura radial, texto virado ao público, zona segura e brilho
 - 8 paletas, incluindo roxo/verde/ouro Rêve-llion e o tricolor romeno
 - Interativo: toque para lançar, toque longo para uma bomba grande, teclas 1–9 para o tipo
