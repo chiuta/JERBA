@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://jerba.fediverse.ro/assets/og.jpg">
 <meta name="twitter:image:alt" content="Artificii virtuale Rêve-llion 2027">
 <!-- Fediverse -->
-<meta name="fediverse:creator" content="@alexio@mastodon.social">
+<meta name="fediverse:creator" content="@alexio@social.trom.tf">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebApplication","name":"JERBĂ","alternateName":"Rêve-llion 2027 — artificii virtuale","url":"https://jerba.fediverse.ro/app/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any (browser)","browserRequirements":"HTML5 canvas, Web Audio","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"Alexio","url":"https://chiuta.ro"},"inLanguage":["ro","en","fr","it","es","pt","de","hu"],"image":"https://jerba.fediverse.ro/assets/og.jpg","description":"Focuri de artificii virtuale, realiste și interactive, pentru proiecție pe tavan, cu galerie live din Fediverse.","isAccessibleForFree":true,"codeRepository":"https://github.com/chiuta/jerba"},
@@ -321,7 +321,7 @@ function shareUrl(k){const t=encodeURIComponent(T('shareText')),u=encodeURICompo
 $$('[data-s]').forEach(el=>{const k=el.dataset.s;if(el.tagName==='A'){el.href=shareUrl(k);el.target='_blank';el.rel='noopener'}
   else el.onclick=async()=>{if(k==='copy'){try{await navigator.clipboard.writeText(URL_);toast(T('copied'))}catch(e){prompt('URL',URL_)}}
     else if(k==='native'){if(navigator.share)navigator.share({title:TITLE,text:T('shareText'),url:URL_}).catch(()=>{});else{try{await navigator.clipboard.writeText(URL_);toast(T('copied'))}catch(e){}}}
-    else if(k==='fedi'){const inst=prompt(T('inst'),localStorage.getItem('jerba.inst')||'mastodon.social');if(inst){localStorage.setItem('jerba.inst',inst.trim());open(`https://${inst.trim().replace(/^https?:\/\//,'')}/share?text=${encodeURIComponent(T('shareText')+' '+URL_)}`,'_blank','noopener')}}}});
+    else if(k==='fedi'){const inst=prompt(T('inst'),localStorage.getItem('jerba.inst')||'social.trom.tf');if(inst){localStorage.setItem('jerba.inst',inst.trim());open(`https://${inst.trim().replace(/^https?:\/\//,'')}/share?text=${encodeURIComponent(T('shareText')+' '+URL_)}`,'_blank','noopener')}}}});
 applyLang();tick();
 setTimeout(()=>{for(let i=0;i<5;i++)setTimeout(()=>skyLaunch(W*(.15+i*.175),H*.28,['peony','ring','willow','heart','star'][i]),i*350)},300);
 </script>

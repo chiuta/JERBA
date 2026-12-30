@@ -19,6 +19,7 @@
 <meta property="og:image:alt" content="Artificii mov, verzi și aurii deasupra Bucureștiului — Rêve-llion 2027">
 <meta property="og:locale" content="ro_RO">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="fediverse:creator" content="@alexio@social.trom.tf">
 <meta name="twitter:title" content="JERBĂ · Rêve-llion 2027 — artificii virtuale pentru tavan">
 <meta name="twitter:description" content="16 tipuri de artificii cu fizică reală, sunet, numărătoare inversă la 2027 și galerie live din Fediverse.">
 <meta name="twitter:image" content="https://jerba.fediverse.ro/assets/og.jpg">
@@ -468,7 +469,7 @@ $('#fsPlus').onclick=()=>{fsz=Math.min(24,fsz+1);setFs()};$('#fsMinus').onclick=
 $('#a11yTg').onclick=e=>{const o=$('#a11y').classList.toggle('on');e.currentTarget.setAttribute('aria-expanded',o)};
 $('#fsBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
 $('#shareTg').onclick=e=>{const o=$('#share').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
-$$('[data-share]').forEach(b=>b.onclick=async()=>{const u=location.href,t='JERBĂ · Rêve-llion 2027 — artificii virtuale';const k=b.dataset.share;if(k==='native'&&navigator.share){navigator.share({title:t,url:u}).catch(()=>{})}else if(k==='copy'||k==='native'){try{await navigator.clipboard.writeText(u);toast(T('copied'))}catch(e){prompt('URL',u)}}else if(k==='fedi'){const inst=prompt('Instanța ta (ex. mastodon.social):','mastodon.social');if(inst)open(`https://${inst}/share?text=${encodeURIComponent(t+' '+u)}`)}else if(k==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u));else if(k==='wa')open('https://wa.me/?text='+encodeURIComponent(t+' '+u))});
+$$('[data-share]').forEach(b=>b.onclick=async()=>{const u=location.href,t='JERBĂ · Rêve-llion 2027 — artificii virtuale';const k=b.dataset.share;if(k==='native'&&navigator.share){navigator.share({title:t,url:u}).catch(()=>{})}else if(k==='copy'||k==='native'){try{await navigator.clipboard.writeText(u);toast(T('copied'))}catch(e){prompt('URL',u)}}else if(k==='fedi'){const inst=prompt('Instanța ta (ex. mastodon.social):','social.trom.tf');if(inst)open(`https://${inst}/share?text=${encodeURIComponent(t+' '+u)}`)}else if(k==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u));else if(k==='wa')open('https://wa.me/?text='+encodeURIComponent(t+' '+u))});
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
 function toggleUI(){document.body.classList.toggle('hide-ui')}
 /* ceiling mode */
@@ -478,7 +479,7 @@ let idleT=null;function idleTouch(){if(!S.idle)return;document.body.classList.re
 
 /* ====================== FEDIVERSE ====================== */
 let fediLoaded=false,fediImgs=[],cinemaIdx=0,cinemaT=null;
-const MASTO=['mastodon.social','mstdn.social','fosstodon.org','mastodon.online','pixelfed.social'];
+const MASTO=['social.trom.tf','mstdn.social','fosstodon.org','mastodon.online','pixelfed.social'];
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 async function fediLoad(tag){
   fediLoaded=true;tag=(tag||'fireworks').replace(/^#/,'').trim();if(!tag)return;
