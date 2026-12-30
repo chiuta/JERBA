@@ -141,6 +141,7 @@ body.hide-ui #qrMini{opacity:.9}
 @keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-20px) scale(1.1)}100%{transform:translateY(-55vh) scale(1.3) rotate(var(--r,10deg));opacity:0}}
 body.embed #dock,body.embed #share,body.embed #a11yBtn,body.embed #qrMini{display:none!important}
 body.embed #hud{transform:scale(.8);transform-origin:top left}
+body.bg #hud,body.bg #toast{display:none!important}body.bg #midnight{font-size:clamp(2rem,9vw,7rem)}
 body.remote #dock,body.remote #share,body.remote #a11yBtn,body.remote #count{display:none}
 #remote{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--panel);border-top:1px solid var(--bord);backdrop-filter:blur(16px);padding:10px 12px max(10px,env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;max-height:62vh;overflow:auto}
 body.remote #remote{display:flex}
@@ -169,7 +170,7 @@ body.remote #hud{top:auto;bottom:auto}
 /* ---- responsive ---- */
 #dock{scrollbar-width:none}#dock::-webkit-scrollbar{display:none}
 @media (max-width:900px){#dock .lbl{display:none}#dock .btn{padding:0;width:48px;height:48px;justify-content:center;font-size:1.15rem;border-radius:16px}#dock .btn svg{width:22px;height:22px}#dock{gap:8px;flex-wrap:nowrap;overflow-x:auto;max-width:96vw;padding:6px 10px;background:rgba(16,6,26,.55);border:1px solid var(--bord);border-radius:22px;backdrop-filter:blur(14px);-webkit-overflow-scrolling:touch}#dock .btn{flex:none}}
-@media (max-width:640px){#bCeiling,#bFedi,#bRoom{display:none}#dock .btn{width:46px;height:46px}}
+@media (max-width:640px){#bCeiling,#bFedi,#bRoom{display:none}#dock .btn{width:44px;height:44px}#dock{gap:6px;padding:5px 8px}}
 @media (max-width:640px){
   #brand i{font-size:1.1rem}#brand b{font-size:.8rem}#brand small{display:none}#count .big{font-size:1.25rem}#count small{font-size:.62rem}
   #side{top:auto;left:0;right:0;bottom:0;width:100%;height:min(78vh,720px);border-left:0;border-top:1px solid var(--bord);border-radius:24px 24px 0 0;transform:translateY(105%)}
@@ -667,7 +668,10 @@ $('#fsPlus').onclick=()=>{fsz=Math.min(24,fsz+1);setFs()};$('#fsMinus').onclick=
 $('#a11yTg').onclick=e=>{const o=$('#a11y').classList.toggle('on');e.currentTarget.setAttribute('aria-expanded',o)};
 $('#fsBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
 $('#shareTg').onclick=e=>{const o=$('#share').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
-$$('[data-share]').forEach(b=>b.onclick=async()=>{const u=location.href,t='JERBĂ · Rêve-llion 2027 — artificii virtuale';const k=b.dataset.share;if(k==='native'&&navigator.share){navigator.share({title:t,url:u}).catch(()=>{})}else if(k==='copy'||k==='native'){try{await navigator.clipboard.writeText(u);toast(T('copied'))}catch(e){prompt('URL',u)}}else if(k==='fedi'){const inst=prompt('Instanța ta (ex. mastodon.social):','social.trom.tf');if(inst)open(`https://${inst}/share?text=${encodeURIComponent(t+' '+u)}`)}else if(k==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u));else if(k==='wa')open('https://wa.me/?text='+encodeURIComponent(t+' '+u))});
+$$('[data-share]').forEach(b=>b.onclick=async()=>{const u=location.href,t='JERBĂ · Rêve-llion 2027 — artificii virtuale';const k=b.dataset.share;if(k==='native'&&navigator.share){navigator.share({title:t,url:u}).catch(()=>{})}else if(k==='copy'||k==='native'){try{await navigator.clipboard.writeText(u);toast(T('copied'))}catch(e){ask('URL',u,()=>{})}}else if(k==='fedi'){ask('Mastodon / Fediverse:',localStorage.getItem('jerba.inst')||'social.trom.tf',inst=>{inst=inst.replace(/^https?:\/\//,'');if(inst){localStorage.setItem('jerba.inst',inst);open(`https://${inst}/share?text=${encodeURIComponent(t+' '+u)}`,'_blank','noopener')}})}else if(k==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u));else if(k==='wa')open('https://wa.me/?text='+encodeURIComponent(t+' '+u))});
+function ask(label,def,cb){let d=$('#askBox');if(!d){d=document.createElement('div');d.id='askBox';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:var(--panel);border:1px solid var(--bord);border-radius:16px;padding:14px;display:flex;gap:8px;flex-direction:column;min-width:min(92vw,320px);backdrop-filter:blur(14px)';d.innerHTML='<label style="font-size:.9rem"></label><input type="text" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--bord);border-radius:10px;padding:10px;font:inherit"><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-a="c">✕</button><button class="btn gold" data-a="ok">OK</button></div>';document.body.appendChild(d)}
+  d.querySelector('label').textContent=label;const inp=d.querySelector('input');inp.value=def||'';d.style.display='flex';inp.focus();inp.select();
+  const done=v=>{d.style.display='none';inp.onkeydown=null;if(v!=null)cb(v)};d.querySelector('[data-a=ok]').onclick=()=>done(inp.value.trim());d.querySelector('[data-a=c]').onclick=()=>done(null);inp.onkeydown=e=>{if(e.key==='Enter')done(inp.value.trim());if(e.key==='Escape')done(null)}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
 function toggleUI(){const h=document.body.classList.toggle('hide-ui');if(h)toast(T('uiHidden'))}
 /* ceiling mode */
@@ -802,6 +806,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.btn,.chip,.sw,#rmEmo
 (()=>{let sy=null;const hd=side.querySelector('header');hd.addEventListener('touchstart',e=>sy=e.touches[0].clientY,{passive:true});hd.addEventListener('touchend',e=>{if(sy!=null&&e.changedTouches[0].clientY-sy>50)side.classList.remove('open');sy=null},{passive:true})})();
 /* ====================== EMBED / postMessage API ====================== */
 if(new URLSearchParams(location.search).has('embed')){document.body.classList.add('embed');setAuto(true)}
+if(new URLSearchParams(location.search).has('bg')){document.body.classList.add('bg');S.intensity=/Mobi|Android/i.test(navigator.userAgent)?2:3;S.city=false}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.data||{};try{switch(m.k){
   case 'launch':launch(m.x!=null?m.x*W:undefined,m.y!=null?m.y*H:undefined,TYPES.includes(m.type)?m.type:undefined,!!m.big,Array.isArray(m.col)?m.col:undefined);break;
   case 'prog':if(PROGS[m.p])runProgram(m.p);break;
