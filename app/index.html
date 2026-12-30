@@ -297,8 +297,8 @@ input[type=range]{height:28px}input[type=range]::-webkit-slider-thumb{width:22px
     <div class="row"><label data-i18n="s_grav">Gravitație</label><input type="range" id="rGrav" min="20" max="200" value="100"></div>
     <div class="row"><label data-i18n="s_trail">Dâre (persistență)</label><input type="range" id="rTrail" min="5" max="40" value="18"></div>
     <div class="row"><label data-i18n="s_vol">Volum</label><input type="range" id="rVol" min="0" max="100" value="60"></div>
-    <div class="row"><label data-i18n="s_stars">Stele pe cer</label><button class="sw" role="switch" aria-checked="true" id="swStars"></button></div>
-    <div class="row"><label data-i18n="s_moon">Luna (faza reală)</label><button class="sw" role="switch" aria-checked="true" id="swMoon"></button></div>
+    <div class="row"><label data-i18n="s_stars">Stele pe cer</label><button class="sw" role="switch" aria-checked="false" id="swStars"></button></div>
+    <div class="row"><label data-i18n="s_moon">Luna (faza reală)</label><button class="sw" role="switch" aria-checked="false" id="swMoon"></button></div>
     <div class="row"><label data-i18n="s_city">Siluetă oraș (București)</label><button class="sw" role="switch" aria-checked="true" id="swCity"></button></div>
     <div class="row"><label data-i18n="s_auto">Finalul automat la miezul nopții</label><button class="sw" role="switch" aria-checked="true" id="swMidnight"></button></div>
     <div class="row"><label data-i18n="s_text">Text pentru artificii-literă</label><input type="text" id="txtFire" value="2027" maxlength="14"></div>
@@ -381,6 +381,7 @@ input[type=range]{height:28px}input[type=range]::-webkit-slider-thumb{width:22px
     <p id="abRoom" data-i18n="p_room"></p>
     <p><a href="https://buymeacoffee.com/echo.of.the.strings" target="_blank" rel="noopener">☕ Buy Me a Coffee</a> · <a href="../" >Prezentare</a> · <a href="https://chiuta.ro" target="_blank" rel="noopener">chiuta.ro</a> · <a href="https://github.com/chiuta/jerba" target="_blank" rel="noopener">GitHub</a></p>
     <div class="row"><button class="btn" id="btnHelp">⌨ <span data-i18n="b_help">Scurtături</span></button><button class="btn" id="btnTour">✨ <span data-i18n="b_tour">Ghid rapid</span></button><button class="btn" id="btnReset">↺ <span data-i18n="b_reset">Resetează setările</span></button></div>
+    <p class="note" id="qLine" style="font-size:.78rem"></p>
     <p class="note" id="verLine">Versiune: 3.0 · 30 decembrie 2026</p>
   </section>
 </aside>
@@ -448,8 +449,8 @@ $('#lang').onchange=e=>{LANG=e.target.value;localStorage.setItem('jerba.lang',LA
 
 /* ====================== STATE ====================== */
 const S={
-  auto:true,sound:false,vol:.6,intensity:5,size:1,grav:1,trail:.18,stars:true,city:true,midnight:true,
-  types:null,pal:'reve',reduced:false,noflash:false,text:'2027',cinema:false,bright:4,idle:false,surface:'wall',rot:0,safe:1,glow:1,bpm:0,amb:{snow:false,aurora:false,moon:true,lake:false}
+  auto:true,sound:false,vol:.6,intensity:5,size:1,grav:1,trail:.18,stars:false,city:true,midnight:true,
+  types:null,pal:'reve',reduced:false,noflash:false,text:'2027',cinema:false,bright:4,idle:false,surface:'wall',rot:0,safe:1,glow:1,bpm:0,amb:{snow:false,aurora:false,moon:false,lake:false}
 };
 {const q=new URLSearchParams(location.search);if(q.has('embed'))document.body.classList.add('embed');if(q.has('bg'))document.body.classList.add('bg')}
 const TYPES=['peony','chrys','willow','palm','ring','heart','crossette','strobe','glitter','horsetail','crackle','kamuro','saturn','spiral','pistil','star','dahlia','comet','mine','waterfall','bees','fish','timerain','multibreak','smiley','wheel','chroma','meteor'];
@@ -487,7 +488,10 @@ function sCrackle(pan){if(!S.sound||!AC)return;const t=AC.currentTime;for(let i=
 
 /* ====================== ENGINE ====================== */
 const cv=$('#sky'),ctx=cv.getContext('2d',{alpha:false});
-const PERF=(()=>{const cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4,mob=/Mobi|Android/i.test(navigator.userAgent);const low=mob&&(cores<=4||mem<=3);return{cap:low?3000:mob?5000:(innerWidth*innerHeight>1.5e6?9000:6500),dpr:low?1:Math.min(devicePixelRatio||1,innerWidth*innerHeight>2e6?1.5:2)}})();
+let Q=0;/* adaptive quality level 0 (full) … 3 (minimal) */const QCAP=[1,.75,.5,.35];let ftAcc=0,ftN=0,qCool=0;
+function governor(ms){ftAcc+=ms;ftN++;if(ftN<45)return;const avg=ftAcc/ftN;ftAcc=0;ftN=0;if(qCool>0){qCool--;return}if(avg>24&&Q<3){Q++;qCool=2;applyQ()}else if(avg<13&&Q>0&&parts.length>800){Q--;qCool=4;applyQ()}}
+function applyQ(){PERF.cap=Math.round(PERF.cap0*QCAP[Q]);const d=Q>=2?1:PERF.dpr0;if(d!==PERF.dpr){PERF.dpr=d;resize()}const ql=$('#qLine');if(ql)ql.textContent='⚙ '+['●●●●','●●●○','●●○○','●○○○'][Q]+' · '+PERF.cap+' · DPR '+PERF.dpr}
+const PERF=(()=>{const cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4,mob=/Mobi|Android/i.test(navigator.userAgent);const low=mob&&(cores<=4||mem<=3);const cap=low?3000:mob?5000:(innerWidth*innerHeight>1.5e6?9000:6500),dpr=low?1:Math.min(devicePixelRatio||1,innerWidth*innerHeight>2e6?1.5:2);return{cap,cap0:cap,dpr,dpr0:dpr,low}})();if(PERF.low)Q=1;
 let W=0,H=0,DPR=1;
 function resize(){DPR=PERF.dpr;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);makeStars();makeCity()}
 addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(resize,120)});
@@ -553,7 +557,7 @@ class Rocket{constructor(x,ty,type,col,big){this.type=type;this.col=col;this.big
   step(dt){if(this.zen){this.vx*=Math.pow(.985,dt);this.vy*=Math.pow(.985,dt);this.x+=this.vx*dt;this.y+=this.vy*dt;this.trail.push([this.x,this.y]);if(this.trail.length>14)this.trail.shift();parts.push(new P(this.x,this.y,-this.vx*.1+rnd(-.3,.3),-this.vy*.1+rnd(-.3,.3),[40,90,70],rnd(10,22),1.2,'spark',{g:0}));
       const rem=Math.hypot(this.tx-this.x,this.ty-this.y);if(rem<12||Math.hypot(this.vx,this.vy)<.8||(this.vx*(this.tx-this.x)+this.vy*(this.ty-this.y))<0){this.alive=false;explode(this)}return}
     this.vy+=0.22*S.grav*dt;this.x+=this.vx*dt;this.y+=this.vy*dt;this.sp+=.4;this.trail.push([this.x+Math.sin(this.sp)*1.2,this.y]);if(this.trail.length>14)this.trail.shift();
-    parts.push(new P(this.x,this.y,rnd(-.3,.3),rnd(.5,1.5),[40,90,70],rnd(10,22),1.2,'spark'));
+    if(Q<2||(Math.random()<.5))parts.push(new P(this.x,this.y,rnd(-.3,.3),rnd(.5,1.5),[40,90,70],rnd(10,22),1.2,'spark'));
     if(this.vy>=-1.2||this.y<=this.ty){this.alive=false;explode(this)}}
   draw(){ctx.beginPath();for(let i=0;i<this.trail.length;i++){const[tx,ty]=this.trail[i];i?ctx.lineTo(tx,ty):ctx.moveTo(tx,ty)}ctx.strokeStyle=hsl(40,90,75,.6);ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(this.x,this.y,1.8,0,6.28);ctx.fill()}}
 
@@ -566,7 +570,7 @@ class P{constructor(x,y,vx,vy,col,life,size,kind,opt){this.x=x;this.y=y;this.vx=
     if(this.o.rain&&this.life<=0){for(let k=0;k<3;k++)parts.push(new P(this.x,this.y,rnd(-.4,.4),rnd(0,.6),[48,100,78],rnd(60,110),1.3,'star',{drag:.985,g:.35,flick:.6}));}
     if(this.o.sub&&this.life<=0){const c2=palColor();for(let k=0;k<26;k++){const a=rnd(0,6.283),v=rnd(1.5,3.2);parts.push(new P(this.x,this.y,Math.cos(a)*v,Math.sin(a)*v,c2,rnd(35,55),1.8,'star',{drag:.975}))}sBoom(0,false)}
     this.x+=this.vx*dt;this.y+=this.vy*dt;this.life-=dt;
-    if(this.o.spawn&&Math.random()<this.o.spawn*dt)parts.push(new P(this.x,this.y,rnd(-.3,.3),rnd(-.2,.3),this.o.spawnCol||[45,80,80],rnd(8,20),.9,'spark',{drag:.96}));
+    if(this.o.spawn&&Math.random()<this.o.spawn*dt*QCAP[Q])parts.push(new P(this.x,this.y,rnd(-.3,.3),rnd(-.2,.3),this.o.spawnCol||[45,80,80],rnd(8,20),.9,'spark',{drag:.96}));
     if(this.o.split&&this.life<this.max*.55&&!this.didSplit){this.didSplit=true;for(let i=0;i<4;i++){const a=i*1.5708+rnd(-.2,.2),sp=rnd(1.2,2.2);parts.push(new P(this.x,this.y,Math.cos(a)*sp,Math.sin(a)*sp,this.col,rnd(25,40),1.5,'star',{drag:.97}))}this.alive=false}
     if(this.o.crack&&this.life<this.max*.5&&Math.random()<.08*dt){parts.push(new P(this.x,this.y,rnd(-1,1),rnd(-1,1),[50,100,90],rnd(3,7),1.8,'flash'));}
     if(this.life<=0||this.y>H+20||(ZEN()&&(this.y<-20||this.x<-20||this.x>W+20)))this.alive=false}
@@ -581,13 +585,13 @@ class P{constructor(x,y,vx,vy,col,life,size,kind,opt){this.x=x;this.y=y;this.vx=
 const ccache=new Map();function CC(h,s,l){const k=h*100000+s*100+l;let v=ccache.get(k);if(!v){v=`hsl(${h},${s}%,${l}%)`;if(ccache.size>4000)ccache.clear();ccache.set(k,v)}return v}
 
 function explode(r){
-  const n0=(r.big?1.5:1)*S.size*Math.min(1.6,W/900);
+  const n0=(r.big?1.5:1)*S.size*Math.min(1.6,W/900);const qm=QCAP[Q];
   const x=r.x,y=r.y,c=r.col,type=r.type;
   const pan=Math.max(-1,Math.min(1,(x/W-.5)*2));
   sBoom(pan,r.big);
   if(!S.noflash)flashes.push({x,y,a:r.big?.35:.2,col:c});
   shake=Math.min(8,shake+(r.big?6:2.5));
-  const sphere=(n,sp,life,size,opt,col)=>{for(let i=0;i<n;i++){const th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1),v=sp*(0.75+Math.random()*.35)*n0;const vx=v*Math.sin(ph)*Math.cos(th),vy=v*Math.sin(ph)*Math.sin(th),vz=v*Math.cos(ph);parts.push(new P(x,y,vx,vy*.92+vz*.2,col||c,life*(0.8+Math.random()*.4),size,'star',opt))}};
+  const sphere=(n,sp,life,size,opt,col)=>{n=Math.max(12,Math.round(n*qm));for(let i=0;i<n;i++){const th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1),v=sp*(0.75+Math.random()*.35)*n0;const vx=v*Math.sin(ph)*Math.cos(th),vy=v*Math.sin(ph)*Math.sin(th),vz=v*Math.cos(ph);parts.push(new P(x,y,vx,vy*.92+vz*.2,col||c,life*(0.8+Math.random()*.4),size,'star',opt))}};
   switch(type){
     case 'peony':sphere(140,6.5,60,2.2,{drag:.975});break;
     case 'chrys':sphere(120,6,65,2,{drag:.975,spawn:.5,spawnCol:[45,80,75]});break;
@@ -673,22 +677,22 @@ $('#selRot').onchange=e=>S.rot=+e.target.value;$('#rSafe').oninput=e=>S.safe=e.t
 /* loop */
 let last=performance.now(),autoT=0;
 function frame(now){
-  const dt=Math.min(2.2,(now-last)/16.67);last=now;
+  const rawMs=now-last;const dt=Math.min(2.2,rawMs/16.67);last=now;if(rawMs>0&&rawMs<200&&!document.hidden)governor(rawMs);
   const tr=S.reduced?.5:S.trail;
   ctx.globalCompositeOperation='source-over';
   const b=S.bright/100;ctx.fillStyle=`rgba(${6+b*60},${2+b*20},${12+b*90},${tr})`;ctx.fillRect(0,0,W,H);
   if(shake>0){shake*=.86;if(shake<.1)shake=0}
-  ctx.save();if(S.safe<1){ctx.translate(W*(1-S.safe)/2,H*(1-S.safe)/2);ctx.scale(S.safe,S.safe)}if(shake&&!S.reduced)ctx.translate(rnd(-shake,shake)*.4,rnd(-shake,shake)*.4);
-  if(S.stars&&!document.body.classList.contains('cinema')){if(milky){ctx.globalAlpha=Math.min(1,tr*3);ctx.drawImage(milky,0,0);ctx.globalAlpha=1}
-    for(const s of stars){/* atmospheric scintillation: small, fast, irregular */const tw=.78+.22*Math.sin(now/1000*s.s+s.p)*Math.sin(now/1000*s.s*1.7+s.p*2);ctx.globalAlpha=Math.min(1,s.b*tw*tr*3);ctx.fillStyle=s.c;if(s.r<1.1)ctx.fillRect(s.x,s.y,s.r*1.6,s.r*1.6);else{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill()}}
-    for(const b of bright){const tw=.8+.2*Math.sin(now/700*b.s+b.p)*Math.sin(now/500*b.s+b.p);ctx.globalAlpha=Math.min(1,tw*tr*3);const gl=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*4);gl.addColorStop(0,b.c);gl.addColorStop(.3,b.c+'88');gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(b.x-b.r*4,b.y-b.r*4,b.r*8,b.r*8);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(b.x,b.y,b.r*.6,0,6.28);ctx.fill()}
+  ctx.save();if(Q>=2)shake=0;if(S.safe<1){ctx.translate(W*(1-S.safe)/2,H*(1-S.safe)/2);ctx.scale(S.safe,S.safe)}if(shake&&!S.reduced)ctx.translate(rnd(-shake,shake)*.4,rnd(-shake,shake)*.4);
+  if(S.stars&&!document.body.classList.contains('cinema')){if(milky&&Q<2){ctx.globalAlpha=Math.min(1,tr*3);ctx.drawImage(milky,0,0);ctx.globalAlpha=1}
+    const step=Q>=2?2:1;for(let si=0;si<stars.length;si+=step){const s=stars[si];/* atmospheric scintillation: small, fast, irregular */const tw=.78+.22*Math.sin(now/1000*s.s+s.p)*Math.sin(now/1000*s.s*1.7+s.p*2);ctx.globalAlpha=Math.min(1,s.b*tw*tr*3);ctx.fillStyle=s.c;if(s.r<1.1)ctx.fillRect(s.x,s.y,s.r*1.6,s.r*1.6);else{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill()}}
+    for(const b of bright){const tw=.8+.2*Math.sin(now/700*b.s+b.p)*Math.sin(now/500*b.s+b.p);ctx.globalAlpha=Math.min(1,tw*tr*3);if(Q<2){const gl=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*4);gl.addColorStop(0,b.c);gl.addColorStop(.3,b.c+'88');gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(b.x-b.r*4,b.y-b.r*4,b.r*8,b.r*8)}ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(b.x,b.y,b.r*.6,0,6.28);ctx.fill()}
     /* shooting star now and then */
     if(!shooting&&now>nextShoot&&!S.reduced){const zen=ZEN();shooting={x:rnd(W*.1,W*.9),y:rnd(H*.05,H*(zen?.9:.4)),vx:rnd(9,16)*(Math.random()<.5?-1:1),vy:rnd(3,7)*(zen&&Math.random()<.5?-1:1),life:rnd(28,45),max:0};shooting.max=shooting.life}
     if(shooting){const sh=shooting;const f=sh.life/sh.max;ctx.globalAlpha=Math.min(1,tr*3)*Math.sin(f*Math.PI);const L=14;const g=ctx.createLinearGradient(sh.x-sh.vx*L*.4,sh.y-sh.vy*L*.4,sh.x,sh.y);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.95)');ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(sh.x-sh.vx*L*.4,sh.y-sh.vy*L*.4);ctx.lineTo(sh.x,sh.y);ctx.stroke();sh.x+=sh.vx*dt;sh.y+=sh.vy*dt;sh.life-=dt;if(sh.life<=0){shooting=null;nextShoot=now+12000+Math.random()*30000}}
     ctx.globalAlpha=1}
   drawAmbience(now,dt);
   ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-  for(const f of flashes){if(f.a<.03)continue;const R=Math.min(W,H)*.55;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,R);g.addColorStop(0,hsl(f.col[0],f.col[1],80,f.a));g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(f.x-R,f.y-R,R*2,R*2);f.a*=.72}
+  for(const f of flashes){if(f.a<.03||Q>=3)continue;const R=Math.min(W,H)*.55;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,R);g.addColorStop(0,hsl(f.col[0],f.col[1],80,f.a));g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(f.x-R,f.y-R,R*2,R*2);f.a*=.72}
   for(let i=flashes.length-1;i>=0;i--)if(flashes[i].a<.01)flashes.splice(i,1);
   if(rockets.length>60)rockets.splice(0,rockets.length-60);for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.step(dt);if(r.alive)r.draw();else rockets.splice(i,1)}
   const cap=S.reduced?1500:PERF.cap;if(parts.length>cap)parts.splice(0,parts.length-cap);
@@ -697,7 +701,7 @@ function frame(now){
   if(S.city&&city&&!ZEN())ctx.drawImage(city,0,H-city.height);
   ctx.restore();drawLake();
   if(S.bpm){const iv=60000/S.bpm;if(now-beatT>=iv){beatT+=iv*Math.floor((now-beatT)/iv);launch(undefined,undefined,undefined,Math.random()<.2)}}
-  else if(S.auto&&!S.reduced){autoT-=dt;if(autoT<=0){launch(undefined,undefined,undefined,Math.random()<.18);autoT=rnd(90,160)/S.intensity*(S.intensity>7?1.6:1)}}
+  else if(S.auto&&!S.reduced){autoT-=dt;if(autoT<=0){launch(undefined,undefined,undefined,Math.random()<.18);autoT=rnd(90,160)/S.intensity*(S.intensity>7?1.6:1)*(1+Q*.35)}}
   else if(S.auto){autoT-=dt;if(autoT<=0){launch();autoT=200}}
   requestAnimationFrame(frame);
 }
@@ -737,7 +741,7 @@ $('#bSound').onclick=e=>{S.sound=!S.sound;audioInit();if(AC.state==='suspended')
 $('#rInt').oninput=e=>S.intensity=+e.target.value;$('#rSize').oninput=e=>S.size=e.target.value/100;$('#rGrav').oninput=e=>S.grav=e.target.value/100;$('#rTrail').oninput=e=>S.trail=e.target.value/100;$('#rVol').oninput=e=>{S.vol=e.target.value/100;if(master)master.gain.value=S.vol};$('#rBright').oninput=e=>S.bright=+e.target.value;
 $('#txtFire').oninput=e=>S.text=e.target.value.toUpperCase();
 function sw(id,fn,init){const b=document.getElementById(id);b.setAttribute('aria-checked',init);b.onclick=()=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);fn(v)}}
-sw('swStars',v=>S.stars=v,true);sw('swMoon',v=>{S.amb.moon=v;buildChips()},true);sw('swCity',v=>S.city=v,true);sw('swMidnight',v=>S.midnight=v,true);
+sw('swStars',v=>S.stars=v,false);sw('swMoon',v=>{S.amb.moon=v;buildChips()},false);sw('swCity',v=>S.city=v,true);sw('swMidnight',v=>S.midnight=v,true);
 sw('swMotion',v=>S.reduced=v,matchMedia('(prefers-reduced-motion:reduce)').matches);S.reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 sw('swFlash',v=>S.noflash=v,false);
 sw('swCinema',v=>{S.cinema=v;document.body.classList.toggle('cinema',v);if(v)cinemaNext()},false);
@@ -891,7 +895,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.btn,.chip,.sw,#rmEmo
 /* ====================== UX: persistence, onboarding, help ====================== */
 const PERSIST=['intensity','size','grav','trail','vol','stars','city','midnight','pal','surface','rot','safe','glow','text','bright','sound'];
 function saveSettings(){try{const o={};PERSIST.forEach(k=>o[k]=S[k]);o.types=[...S.types];o.amb=S.amb;localStorage.setItem('jerba.settings',JSON.stringify(o))}catch(e){}}
-function loadSettings(){try{const o=JSON.parse(localStorage.getItem('jerba.settings')||'null');if(!o)return;PERSIST.forEach(k=>{if(o[k]!=null&&k!=='sound')S[k]=o[k]});if(Array.isArray(o.types)&&o.types.length)S.types=new Set(o.types.filter(t=>TYPES.includes(t)));if(o.amb)Object.assign(S.amb,o.amb);if(!PALS[S.pal])S.pal='reve';
+function loadSettings(){try{const o=JSON.parse(localStorage.getItem('jerba.settings')||'null');if(!o)return;PERSIST.forEach(k=>{if(o[k]!=null&&k!=='sound')S[k]=o[k]});if(Array.isArray(o.types)&&o.types.length)S.types=new Set(o.types.filter(t=>TYPES.includes(t)));if(o.amb)Object.assign(S.amb,o.amb);if(!PALS[S.pal])S.pal='reve';if(!localStorage.getItem('jerba.skyreset')){S.stars=false;S.amb.moon=false;localStorage.setItem('jerba.skyreset','1')}
   $('#rInt').value=S.intensity;$('#rSize').value=Math.round(S.size*100);$('#rGrav').value=Math.round(S.grav*100);$('#rTrail').value=Math.round(S.trail*100);$('#rVol').value=Math.round(S.vol*100);$('#rBright').value=S.bright;$('#rSafe').value=Math.round(S.safe*100);$('#rGlow').value=Math.round(S.glow*10);$('#selRot').value=S.rot;$('#txtFire').value=S.text;
   $('#swStars').setAttribute('aria-checked',S.stars);$('#swMoon').setAttribute('aria-checked',!!S.amb.moon);$('#swCity').setAttribute('aria-checked',S.city);$('#swMidnight').setAttribute('aria-checked',S.midnight);
   document.body.classList.toggle('zen',S.surface==='ceiling');if(S.amb.snow)initSnow()}catch(e){}}
@@ -924,7 +928,7 @@ new MutationObserver(()=>{const st=$('#rmStatus').textContent;if(st==='✗'&&roo
 
 /* ====================== EMBED / postMessage API ====================== */
 if(new URLSearchParams(location.search).has('embed')){document.body.classList.add('embed');setAuto(true)}
-if(new URLSearchParams(location.search).has('bg')){document.body.classList.add('bg');S.intensity=/Mobi|Android/i.test(navigator.userAgent)?2:3;S.city=false}
+if(new URLSearchParams(location.search).has('bg')){document.body.classList.add('bg');S.intensity=/Mobi|Android/i.test(navigator.userAgent)?2:3;S.city=false;if(/Mobi|Android/i.test(navigator.userAgent)){Q=Math.max(Q,1);applyQ()}}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.data||{};try{switch(m.k){
   case 'launch':launch(m.x!=null?m.x*W:undefined,m.y!=null?m.y*H:undefined,TYPES.includes(m.type)?m.type:undefined,!!m.big,Array.isArray(m.col)?m.col:undefined);break;
   case 'prog':if(PROGS[m.p])runProgram(m.p);break;
