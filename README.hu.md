@@ -36,7 +36,7 @@ A mastodon.social, mstdn.social, fosstodon.org, mastodon.online, pixelfed.social
 
 ## Gyorsbillentyűk
 
-`Szóköz indít · F finálé · T szöveg · H felület elrejtése` · B · 0–27 típus · Esc bezárás`
+`Szóköz indít · F finálé · T szöveg · H felület elrejtése · B · 0–27 típus · Esc bezárás`
 
 ## Nyelvek
 

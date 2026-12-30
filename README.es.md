@@ -36,7 +36,7 @@ API públicas de mastodon.social, mstdn.social, fosstodon.org, mastodon.online, 
 
 ## Atajos
 
-`Espacio lanzar · F final · T texto · H ocultar` · B · 0–27 tipo · Esc cerrar`
+`Espacio lanzar · F final · T texto · H ocultar · B · 0–27 tipo · Esc cerrar`
 
 ## Idiomas
 

@@ -36,7 +36,7 @@ API pubbliche di mastodon.social, mstdn.social, fosstodon.org, mastodon.online, 
 
 ## Scorciatoie
 
-`Spazio lancia · F finale · T testo · H nascondi` · B · 0–27 tipo · Esc chiudi`
+`Spazio lancia · F finale · T testo · H nascondi · B · 0–27 tipo · Esc chiudi`
 
 ## Lingue
 

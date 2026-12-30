@@ -36,7 +36,7 @@ Telefon oder Laptop mit einem zur Decke gerichteten Beamer verbinden, App öffne
 
 ## Tastenkürzel
 
-`Leertaste zünden · F Finale · T Text · H Oberfläche ausblenden` · B · 0–27 Typ · Esc schließen`
+`Leertaste zünden · F Finale · T Text · H Oberfläche ausblenden · B · 0–27 Typ · Esc schließen`
 
 ## Sprachen
 

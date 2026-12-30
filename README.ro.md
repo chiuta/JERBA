@@ -36,7 +36,7 @@ API-urile publice ale mastodon.social, mstdn.social, fosstodon.org, mastodon.onl
 
 ## Scurtături
 
-`Spațiu lansează · F final · T text · H ascunde interfața` · B · 0–27 tip · Esc închide`
+`Spațiu lansează · F final · T text · H ascunde interfața · B · 0–27 tip · Esc închide`
 
 ## Limbi
 
