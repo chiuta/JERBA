@@ -158,6 +158,7 @@ footer a{color:#8fe3b8;text-decoration:none}
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="veil"></div>
+<a href="#features" class="sr" style="position:absolute;left:-9999px">Sari la conținut</a>
 <main>
 <nav><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 64 64"><circle cx="32" cy="30" r="4" fill="#f0c020"/><g stroke="#40c080" stroke-width="3" stroke-linecap="round"><path d="M32 30V10M32 30l14-14M32 30l-14-14M32 30l20 0M32 30l-20 0M32 30l14 14M32 30l-14 14"/></g></svg>JERBĂ</a>
@@ -349,7 +350,7 @@ function frame(){ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(
   if(!reduced&&--auto<=0){skyLaunch(rnd(W*.1,W*.9),rnd(H*.1,H*.45));auto=rnd(70,150)}
   requestAnimationFrame(frame)}
 if(!reduced)requestAnimationFrame(frame);else{for(let i=0;i<4;i++)skyLaunch(W*(.2+i*.2),H*.3);for(let i=0;i<400;i++){}}
-addEventListener('pointerdown',e=>{if(e.target.closest('a,button,select,.type,nav,.card,.share'))return;if(e.clientY<innerHeight)skyLaunch(e.clientX,Math.max(40,e.clientY))},{passive:true});
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button,select,.type,nav,.card,.share,.fcard,img'))return;if(e.pointerType!=='mouse'&&!e.target.closest('header.hero'))return;skyLaunch(e.clientX,Math.max(40,e.clientY))},{passive:true});
 /* ---------- countdown ---------- */
 const target=new Date('2027-01-01T00:00:00+02:00').getTime();
 function tick(){const d=target-Date.now(),el=$('#count');if(d<=0){el.innerHTML=`<div><b style="font-size:1.6rem">${T('cdDone')}</b></div>`;return}const s=Math.floor(d/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60],lb=T('cd');el.innerHTML=v.map((n,i)=>`<div><b>${String(n).padStart(2,'0')}</b><small>${lb[i]}</small></div>`).join('')}
@@ -373,12 +374,12 @@ const MASTO=['mastodon.social','mstdn.social','fosstodon.org','mastodon.online',
 const TAGS=['fireworks','artificii','feuerwerk','feudartifice','fuochidartificio','fuegosartificiales','fogodeartificio','tuzijatek','NewYear2027','Revelion','Silvester'];
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let fediBusy=false;
-function fcard(it){const a=document.createElement('a');a.className='fcard reveal in';a.href=it.post;a.target='_blank';a.rel='noopener';a.title=it.who;const im=new Image();im.loading='lazy';im.referrerPolicy='no-referrer';im.src=it.prev;im.alt=it.alt||it.who;im.onerror=()=>a.remove();a.appendChild(im);if(it.vid){const v=document.createElement('span');v.className='vid';v.textContent='▶ '+it.vid;a.appendChild(v)}const c=document.createElement('span');c.className='cap';c.textContent=it.who;a.appendChild(c);return a}
+function fcard(it){const a=document.createElement('a');a.className='fcard reveal in';a.href=it.post;a.target='_blank';a.rel='noopener';a.title=it.who;const im=new Image();im.loading='lazy';im.referrerPolicy='no-referrer';im.src=it.prev;im.alt=it.alt||it.who;im.onerror=()=>a.remove();a.appendChild(im);if(it.vid){const v=document.createElement('span');v.className='vid';v.textContent=it.vid==='▶'?'▶':'▶ '+it.vid;a.appendChild(v)}const c=document.createElement('span');c.className='cap';c.textContent=it.who;a.appendChild(c);return a}
 async function fediLoad(tag){if(fediBusy)return;fediBusy=true;$$('#fediTags .chip').forEach(c=>c.classList.toggle('on',c.dataset.tag===tag));
   const src=$('#fediSrc'),gi=$('#fediImg'),gv=$('#fediVid');src.innerHTML=`<span class="spin"></span>${esc(T('loading'))}`;gi.innerHTML='';gv.innerHTML='';
   const seen=new Set(),ok=[];
   const m=MASTO.map(async inst=>{try{const r=await fetch(`https://${inst}/api/v1/timelines/tag/${encodeURIComponent(tag)}?limit=40&only_media=true`);if(!r.ok)return;const js=await r.json();ok.push(inst);
-    for(const st of js){if(st.sensitive)continue;for(const md of st.media_attachments||[]){if(!['image','gifv','video'].includes(md.type)||!md.preview_url||seen.has(md.preview_url))continue;seen.add(md.preview_url);if(gi.children.length>=30)return;gi.appendChild(fcard({prev:md.preview_url,post:st.url,who:st.account?.display_name||st.account?.username||inst,alt:md.description,vid:md.type!=='image'?'':''}))}}}catch(e){}});
+    for(const st of js){if(st.sensitive)continue;for(const md of st.media_attachments||[]){if(!['image','gifv','video'].includes(md.type)||!md.preview_url||seen.has(md.preview_url))continue;seen.add(md.preview_url);if(gi.children.length>=30)return;gi.appendChild(fcard({prev:md.preview_url,post:st.url,who:st.account?.display_name||st.account?.username||inst,alt:md.description,vid:md.type!=='image'?'▶':''}))}}}catch(e){}});
   const pt=(async()=>{const q=encodeURIComponent(tag.replace(/([a-z])([A-Z])/g,'$1 $2'));let js=null;for(const base of ['https://sepiasearch.org','https://peertube.ro']){try{const r=await fetch(`${base}/api/v1/search/videos?search=${q}&count=18&nsfw=false&sort=-match`);if(r.ok){js=await r.json();break}}catch(e){}}
     if(!js)return;ok.push('PeerTube');for(const v of js.data||[]){const host=v.channel?.host||new URL(v.url).host;gv.appendChild(fcard({prev:`https://${host}${v.previewPath||v.thumbnailPath}`,post:v.url,who:(v.name||'')+' · '+(v.channel?.displayName||''),vid:Math.floor((v.duration||0)/60)+':'+String((v.duration||0)%60).padStart(2,'0')}))}})();
   await Promise.allSettled([...m,pt]);
