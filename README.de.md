@@ -1,0 +1,48 @@
+# 🎆 JERBĂ · Rêve-llion 2027
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+
+Virtuelles, realistisches und interaktives Feuerwerk an der Decke beim Rêve-llion 2027 (Voyager I · Citit În, Bukarest) — Offline-App in einer einzigen HTML-Datei mit Live-Galerie aus dem Fediverse.
+
+**▶ [jerba.fediverse.ro](https://jerba.fediverse.ro)** · [chiuta.github.io/jerba](https://chiuta.github.io/jerba/)
+
+## Funktionen
+
+- Eigene Partikel-Engine mit echter Physik (Schwerkraft, Luftwiderstand, Glitzern, Schweife, Blitz, leichtes Wackeln)
+- 16 Typen: Pfingstrose, Chrysantheme, Weide, Palme, Ring, Herz, Crossette, Strobo, Glitzer, Pferdeschweif, Knistern, Kamuro, Saturn, Spirale, doppelter Pistill, Stern
+- 8 Paletten, darunter Lila/Grün/Gold Rêve-llion und die rumänische Trikolore
+- Interaktiv: Antippen zündet, langes Drücken große Bombe, Tasten 1–9 wählen den Typ
+- Buchstaben-Feuerwerk: schreibt „2027“ (oder beliebigen Text) aus Partikeln
+- Countdown bis 00:00 rumänischer Zeit mit automatischem großem Finale
+- Lokal synthetisierter Stereo-Ton — keine Audiodateien
+- Deckenmodus: Vollbild, Wake-Lock, ausgeblendete Oberfläche, 180° drehen, spiegeln, Hintergrundhelligkeit, Bukarester Skyline
+- Live-Fediverse-Galerie (Mastodon, Pixelfed, PeerTube über SepiaSearch) mit Kinomodus
+- Barrierefreiheits-Panel; 8 Sprachen; läuft offline
+
+## Warum virtuell?
+
+Zu Silvester 2027 veranstaltet die Stadt Bukarest kein Feuerwerk, und ein Beschluss vom März 2026 verbietet mehrere Pyrotechnik-Kategorien im ganzen Stadtgebiet; unerlaubter Einsatz wird mit 1–5 Jahren Haft bestraft ([Observator News](https://observatornews.ro/eveniment/revelion-fara-focuri-de-artificii-in-bucuresti-ce-risca-cei-care-nu-respecta-interdictiile-677104.html)). JERBĂ schenkt der Party trotzdem ihren Himmel.
+
+## Projektion an die Decke
+
+Telefon oder Laptop mit einem zur Decke gerichteten Beamer verbinden, App öffnen, **Deckenmodus** drücken. Bild auf dem Kopf? **180° drehen** oder **Spiegeln**. Gäste zünden Feuerwerk per Antippen. Um Mitternacht startet das Finale von selbst.
+
+## Fediverse-Galerie
+
+Öffentliche APIs von mastodon.social, mstdn.social, fosstodon.org, mastodon.online, pixelfed.social und SepiaSearch (PeerTube). Ohne Konto, ohne Tracking; sensible Beiträge gefiltert; jede Karte führt zum Original.
+
+## Tastenkürzel
+
+`Leertaste zünden · F Finale · T Text · H Oberfläche ausblenden · 1–9 Typ · Esc schließen`
+
+## Sprachen
+
+English · Română · Français · Italiano · Español · Português · Deutsch · Magyar
+
+## Lizenz
+
+Apache-2.0 · Autor: Alexio · [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings)
+
+---
+
+*Version: 1.0 · Letzte Aktualisierung: 30. Dezember 2026*
