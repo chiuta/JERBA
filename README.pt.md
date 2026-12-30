@@ -14,7 +14,7 @@ Fogo de artifício virtual, realista e interativo projetado no teto no Rêve-lli
 - **Sala colaborativa**: o projetor mostra um QR; os convidados entram do telemóvel (sem conta) — tocam no céu, escolhem cor, assinam o céu, reações, salva «Juntos!», voto do programa, abanar/inclinar; cada telemóvel espelha o mesmo céu ao vivo. Broker MQTT público ou próprio via `?broker=wss://…`
 - Superfície Teto (zénite): foguetes das bordas para o centro, sem gravidade, abertura radial, texto virado ao público, zona segura e brilho
 - 8 paletas, incluindo roxo/verde/ouro Rêve-llion e o tricolor romeno
-- Interativo: toque para lançar, toque longo para uma bomba grande, teclas 1–9 para o tipo
+- Interativo: toque para lançar, toque longo para uma bomba grande, teclas 0–27 para o tipo
 - Fogos-letra: escreve «2027» (ou qualquer texto) em partículas
 - Contagem decrescente para as 00:00 hora da Roménia com grande final automático
 - Som estéreo sintetizado localmente — sem ficheiros de áudio
@@ -36,7 +36,7 @@ APIs públicas de mastodon.social, mstdn.social, fosstodon.org, mastodon.online,
 
 ## Atalhos
 
-`Espaço lançar · F final · T texto · H ocultar · 1–9 tipo · Esc fechar`
+`Espaço lançar · F final · T texto · H ocultar` · B · 0–27 tipo · Esc fechar`
 
 ## Idiomas
 

@@ -14,7 +14,7 @@ Virtual, realistic and interactive fireworks projected on the ceiling at Rêve-l
 - **Collaborative room**: the projector shows a QR code; guests join from their phones (no account) — tap the sky, pick a colour, sign the sky in particles, send reactions, “Together!” joint salvo, vote the next programme, shake/tilt to launch; every phone mirrors the same sky live. Public MQTT broker or your own via `?broker=wss://…`
 - Ceiling (zenith) surface: rockets from the edges to the centre, no gravity, radial spread, text turned to the audience, safe zone and brightness boost
 - 8 palettes, including the Rêve-llion purple/green/gold and the Romanian tricolour
-- Interactive: tap to launch where you touch, long-press for a big shell, keys 1–9 for a type
+- Interactive: tap to launch where you touch, long-press for a big shell, keys 0–27 for a type
 - Letter fireworks: writes "2027" (or any text) in particles
 - Countdown to 00:00 Romania time with an automatic grand finale
 - Locally synthesised stereo sound (launch, boom, crackle) — no audio files
@@ -36,7 +36,7 @@ Public APIs of mastodon.social, mstdn.social, fosstodon.org, mastodon.online, pi
 
 ## Keyboard shortcuts
 
-`Space launch · F finale · T text · H hide UI · 1–9 type · Esc close`
+`Space launch · B big · F finale · T text · H hide UI · 0–27 type · Esc close`
 
 ## Languages
 

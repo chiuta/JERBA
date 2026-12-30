@@ -14,7 +14,7 @@ Feux d’artifice virtuels, réalistes et interactifs projetés au plafond du R�
 - **Salle collaborative** : le projecteur affiche un QR ; les invités entrent depuis leur téléphone (sans compte) — toucher le ciel, choisir sa couleur, signer le ciel, réactions, salve « Ensemble ! », vote du programme, secouer/incliner ; chaque téléphone reflète le même ciel en direct. Broker MQTT public ou le vôtre via `?broker=wss://…`
 - Surface Plafond (zénith) : fusées des bords vers le centre, sans gravité, étalement radial, texte tourné vers le public, zone sûre et luminosité
 - 8 palettes, dont violet/vert/or Rêve-llion et le tricolore roumain
-- Interactif : toucher pour lancer, appui long pour une grosse bombe, touches 1–9 pour le type
+- Interactif : toucher pour lancer, appui long pour une grosse bombe, touches 0–27 pour le type
 - Feux-lettres : écrit « 2027 » (ou tout texte) en particules
 - Compte à rebours vers 00:00 heure de Roumanie avec grand final automatique
 - Son stéréo synthétisé localement — aucun fichier audio
@@ -36,7 +36,7 @@ API publiques de mastodon.social, mstdn.social, fosstodon.org, mastodon.online, 
 
 ## Raccourcis
 
-`Espace lancer · F final · T texte · H masquer · 1–9 type · Échap fermer`
+`Espace lancer · F final · T texte · H masquer` · B · 0–27 type · Échap fermer`
 
 ## Langues
 

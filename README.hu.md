@@ -14,7 +14,7 @@ Virtuális, valósághű és interaktív tűzijáték a mennyezeten a Rêve-llio
 - **Közös terem**: a projektor QR-kódot mutat; a vendégek telefonról lépnek be (fiók nélkül) — égre koppintás, színválasztás, ég aláírása, reakciók, „Együtt!” sortűz, programszavazás, rázás/döntés; minden telefon élőben ugyanazt az eget tükrözi. Nyilvános MQTT-bróker vagy saját `?broker=wss://…` útján
 - Mennyezet (zenit) felület: rakéták a szélekről középre, gravitáció nélkül, sugaras szóródás, közönség felé fordított szöveg, biztonságos zóna és fényerő
 - 8 paletta, köztük a Rêve-llion lila/zöld/arany és a román trikolór
-- Interaktív: koppintás indít, hosszú nyomás nagy bomba, 1–9 billentyű választ típust
+- Interaktív: koppintás indít, hosszú nyomás nagy bomba, 0–27 billentyű választ típust
 - Betű-tűzijáték: részecskékből írja ki a „2027”-et (vagy bármilyen szöveget)
 - Visszaszámlálás 00:00-ig romániai idő szerint, automatikus nagy fináléval
 - Helyben szintetizált sztereó hang — hangfájlok nélkül
@@ -36,7 +36,7 @@ A mastodon.social, mstdn.social, fosstodon.org, mastodon.online, pixelfed.social
 
 ## Gyorsbillentyűk
 
-`Szóköz indít · F finálé · T szöveg · H felület elrejtése · 1–9 típus · Esc bezárás`
+`Szóköz indít · F finálé · T szöveg · H felület elrejtése` · B · 0–27 típus · Esc bezárás`
 
 ## Nyelvek
 

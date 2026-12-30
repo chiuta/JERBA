@@ -14,7 +14,7 @@ Fuegos artificiales virtuales, realistas e interactivos proyectados en el techo 
 - **Sala colaborativa**: el proyector muestra un QR; los invitados entran desde el móvil (sin cuenta) — tocan el cielo, eligen color, firman el cielo, reacciones, salva «¡Juntos!», voto del programa, agitar/inclinar; cada móvil refleja el mismo cielo en vivo. Broker MQTT público o propio vía `?broker=wss://…`
 - Superficie Techo (cénit): cohetes de los bordes al centro, sin gravedad, apertura radial, texto girado al público, zona segura y brillo
 - 8 paletas, incluidas morado/verde/oro Rêve-llion y la tricolor rumana
-- Interactivo: toca para lanzar, pulsación larga para una bomba grande, teclas 1–9 para el tipo
+- Interactivo: toca para lanzar, pulsación larga para una bomba grande, teclas 0–27 para el tipo
 - Fuegos-letra: escribe «2027» (o cualquier texto) con partículas
 - Cuenta atrás a las 00:00 hora de Rumanía con gran final automático
 - Sonido estéreo sintetizado localmente — sin archivos de audio
@@ -36,7 +36,7 @@ API públicas de mastodon.social, mstdn.social, fosstodon.org, mastodon.online, 
 
 ## Atajos
 
-`Espacio lanzar · F final · T texto · H ocultar · 1–9 tipo · Esc cerrar`
+`Espacio lanzar · F final · T texto · H ocultar` · B · 0–27 tipo · Esc cerrar`
 
 ## Idiomas
 

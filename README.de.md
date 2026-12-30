@@ -14,7 +14,7 @@ Virtuelles, realistisches und interaktives Feuerwerk an der Decke beim Rêve-lli
 - **Gemeinsamer Saal**: der Beamer zeigt einen QR-Code; Gäste kommen vom Telefon (ohne Konto) — Himmel antippen, Farbe wählen, Himmel signieren, Reaktionen, Salve „Gemeinsam!“, Programmabstimmung, schütteln/neigen; jedes Telefon spiegelt denselben Himmel live. Öffentlicher MQTT-Broker oder eigener via `?broker=wss://…`
 - Deckenfläche (Zenit): Raketen von den Rändern zur Mitte, keine Schwerkraft, radiale Ausbreitung, Text zum Publikum, sichere Zone und Helligkeit
 - 8 Paletten, darunter Lila/Grün/Gold Rêve-llion und die rumänische Trikolore
-- Interaktiv: Antippen zündet, langes Drücken große Bombe, Tasten 1–9 wählen den Typ
+- Interaktiv: Antippen zündet, langes Drücken große Bombe, Tasten 0–27 wählen den Typ
 - Buchstaben-Feuerwerk: schreibt „2027“ (oder beliebigen Text) aus Partikeln
 - Countdown bis 00:00 rumänischer Zeit mit automatischem großem Finale
 - Lokal synthetisierter Stereo-Ton — keine Audiodateien
@@ -36,7 +36,7 @@ Telefon oder Laptop mit einem zur Decke gerichteten Beamer verbinden, App öffne
 
 ## Tastenkürzel
 
-`Leertaste zünden · F Finale · T Text · H Oberfläche ausblenden · 1–9 Typ · Esc schließen`
+`Leertaste zünden · F Finale · T Text · H Oberfläche ausblenden` · B · 0–27 Typ · Esc schließen`
 
 ## Sprachen
 

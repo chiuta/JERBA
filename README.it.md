@@ -14,7 +14,7 @@ Fuochi d’artificio virtuali, realistici e interattivi proiettati sul soffitto 
 - **Sala collaborativa**: il proiettore mostra un QR; gli ospiti entrano dal telefono (senza account) — toccano il cielo, scelgono il colore, firmano il cielo, reazioni, salva “Insieme!”, voto del programma, scuoti/inclina; ogni telefono rispecchia lo stesso cielo live. Broker MQTT pubblico o proprio via `?broker=wss://…`
 - Superficie Soffitto (zenit): razzi dai bordi al centro, senza gravità, apertura radiale, testo rivolto al pubblico, zona sicura e luminosità
 - 8 palette, tra cui viola/verde/oro Rêve-llion e il tricolore romeno
-- Interattivo: tocca per lanciare, pressione lunga per una bomba grande, tasti 1–9 per il tipo
+- Interattivo: tocca per lanciare, pressione lunga per una bomba grande, tasti 0–27 per il tipo
 - Fuochi-lettera: scrive “2027” (o qualsiasi testo) in particelle
 - Conto alla rovescia alle 00:00 ora della Romania con gran finale automatico
 - Suono stereo sintetizzato in locale — nessun file audio
@@ -36,7 +36,7 @@ API pubbliche di mastodon.social, mstdn.social, fosstodon.org, mastodon.online, 
 
 ## Scorciatoie
 
-`Spazio lancia · F finale · T testo · H nascondi · 1–9 tipo · Esc chiudi`
+`Spazio lancia · F finale · T testo · H nascondi` · B · 0–27 tipo · Esc chiudi`
 
 ## Lingue
 

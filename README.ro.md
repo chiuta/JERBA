@@ -14,7 +14,7 @@ Focuri de artificii virtuale, realiste și interactive, proiectate pe tavan la R
 - **Sala colaborativă**: proiectorul arată un cod QR; oaspeții intră de pe telefon (fără cont) — ating cerul, își aleg culoarea, semnează cerul din particule, trimit reacții, salvă comună „Împreună!”, votează programul, scutură/înclină ca să lanseze; toate telefoanele oglindesc live același cer. Broker MQTT public sau propriu via `?broker=wss://…`
 - Suprafață Tavan (zenit): rachete de la margini spre centru, fără gravitație, desfacere radială, text rotit spre public, zonă sigură și intensitate luminoasă
 - 8 palete, inclusiv mov/verde/auriu Rêve-llion și tricolorul
-- Interactiv: atingere = lansare în punctul atins, apăsare lungă = explozie mare, tastele 1–9 aleg tipul
+- Interactiv: atingere = lansare în punctul atins, apăsare lungă = explozie mare, tastele 0–27 aleg tipul
 - Artificii-literă: scrie „2027” (sau orice text) din particule
 - Numărătoare inversă la 00:00 ora României, cu final grandios automat
 - Sunet stereo sintetizat local (lansare, bubuitură, trosnete) — fără fișiere audio
@@ -36,7 +36,7 @@ API-urile publice ale mastodon.social, mstdn.social, fosstodon.org, mastodon.onl
 
 ## Scurtături
 
-`Spațiu lansează · F final · T text · H ascunde interfața · 1–9 tip · Esc închide`
+`Spațiu lansează · F final · T text · H ascunde interfața` · B · 0–27 tip · Esc închide`
 
 ## Limbi
 
