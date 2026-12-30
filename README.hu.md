@@ -9,7 +9,7 @@ Virtuális, valósághű és interaktív tűzijáték a mennyezeten a Rêve-llio
 ## Funkciók
 
 - Saját részecskemotor valós fizikával (gravitáció, légellenállás, csillogás, csóvák, villanás, enyhe rázkódás)
-- 28 típus típus: bazsarózsa, krizantém, fűzfa, pálma, gyűrű, szív, crossette, sztrobó, csillám, lófarok, pattogás, kamuro, Szaturnusz, spirál, dupla bibe, csillag, dália, üstökös, akna, vízesés, méhek, halacskák, aranyeső, multi-break, mosoly, kerék, kaméleon, meteorok
+- 28 típus: bazsarózsa, krizantém, fűzfa, pálma, gyűrű, szív, crossette, sztrobó, csillám, lófarok, pattogás, kamuro, Szaturnusz, spirál, dupla bibe, csillag, dália, üstökös, akna, vízesés, méhek, halacskák, aranyeső, multi-break, mosoly, kerék, kaméleon, meteorok
 - 6 koreografált program (Keringő, Vihar, Trikolór, Romantikus, Kozmikus, Finálé 2027), tap-tempo ritmus, részecskeformák (❤ ★ ☺ ✦ 🎄 🥂 ∞), hangulat (hóesés, sarki fény, hold, tükröződés)
 - Mennyezet (zenit) felület: rakéták a szélekről középre, gravitáció nélkül, sugaras szóródás, közönség felé fordított szöveg, biztonságos zóna és fényerő
 - 8 paletta, köztük a Rêve-llion lila/zöld/arany és a román trikolór

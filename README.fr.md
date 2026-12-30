@@ -9,7 +9,7 @@ Feux d’artifice virtuels, réalistes et interactifs projetés au plafond du R�
 ## Fonctions
 
 - Moteur de particules maison à physique réelle (gravité, traînée, scintillement, sillages, flash, léger tremblement)
-- 28 types types : pivoine, chrysanthème, saule, palmier, anneau, cœur, crossette, strobo, paillettes, queue de cheval, crépitement, kamuro, Saturne, spirale, double pistil, étoile, dahlia, comète, mine, cascade, abeilles, poissons, pluie d’or, multi-break, sourire, roue, caméléon, météores
+- 28 types: pivoine, chrysanthème, saule, palmier, anneau, cœur, crossette, strobo, paillettes, queue de cheval, crépitement, kamuro, Saturne, spirale, double pistil, étoile, dahlia, comète, mine, cascade, abeilles, poissons, pluie d’or, multi-break, sourire, roue, caméléon, météores
 - 6 programmes chorégraphiés (Valse, Tempête, Tricolore, Romantique, Cosmique, Final 2027), rythme tap-tempo, formes en particules (❤ ★ ☺ ✦ 🎄 🥂 ∞), ambiance (neige, aurore, lune, reflet du lac)
 - Surface Plafond (zénith) : fusées des bords vers le centre, sans gravité, étalement radial, texte tourné vers le public, zone sûre et luminosité
 - 8 palettes, dont violet/vert/or Rêve-llion et le tricolore roumain

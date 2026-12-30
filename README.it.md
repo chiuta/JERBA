@@ -9,7 +9,7 @@ Fuochi d’artificio virtuali, realistici e interattivi proiettati sul soffitto 
 ## Funzioni
 
 - Motore di particelle proprio con fisica reale (gravità, attrito, scintillio, scie, flash, leggero tremolio)
-- 28 tipi tipi: peonia, crisantemo, salice, palma, anello, cuore, crossette, strobo, glitter, coda di cavallo, crepitio, kamuro, Saturno, spirale, doppio pistillo, stella, dalia, cometa, mina, cascata, api, pesciolini, pioggia d’oro, multi-break, sorriso, ruota, camaleonte, meteore
+- 28 tipi: peonia, crisantemo, salice, palma, anello, cuore, crossette, strobo, glitter, coda di cavallo, crepitio, kamuro, Saturno, spirale, doppio pistillo, stella, dalia, cometa, mina, cascata, api, pesciolini, pioggia d’oro, multi-break, sorriso, ruota, camaleonte, meteore
 - 6 programmi coreografati (Valzer, Tempesta, Tricolore, Romantico, Cosmico, Finale 2027), ritmo tap-tempo, forme di particelle (❤ ★ ☺ ✦ 🎄 🥂 ∞), atmosfera (neve, aurora, luna, riflesso sul lago)
 - Superficie Soffitto (zenit): razzi dai bordi al centro, senza gravità, apertura radiale, testo rivolto al pubblico, zona sicura e luminosità
 - 8 palette, tra cui viola/verde/oro Rêve-llion e il tricolore romeno
