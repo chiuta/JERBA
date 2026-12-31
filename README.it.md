@@ -11,6 +11,7 @@ Fuochi d’artificio virtuali, realistici e interattivi proiettati sul soffitto 
 - Motore di particelle proprio con fisica reale (gravità, attrito, scintillio, scie, flash, leggero tremolio)
 - 28 tipi: peonia, crisantemo, salice, palma, anello, cuore, crossette, strobo, glitter, coda di cavallo, crepitio, kamuro, Saturno, spirale, doppio pistillo, stella, dalia, cometa, mina, cascata, api, pesciolini, pioggia d’oro, multi-break, sorriso, ruota, camaleonte, meteore
 - 6 programmi coreografati (Valzer, Tempesta, Tricolore, Romantico, Cosmico, Finale 2027), ritmo tap-tempo, forme di particelle (❤ ★ ☺ ✦ 🎄 🥂 ∞), atmosfera (neve, aurora, luna, riflesso sul lago)
+- **Musica dal microfono**: il rilevamento dei battiti guida lo spettacolo — bassi → bombe grandi, charleston → glitter/strobo, medi → anelli e cuori; il cielo pulsa con i bassi; l’audio non lascia il dispositivo
 - **Sala collaborativa**: il proiettore mostra un QR; gli ospiti entrano dal telefono (senza account) — toccano il cielo, scelgono il colore, firmano il cielo, reazioni, salva “Insieme!”, voto del programma, scuoti/inclina; ogni telefono rispecchia lo stesso cielo live. Broker MQTT pubblico o proprio via `?broker=wss://…`
 - Superficie Soffitto (zenit): razzi dai bordi al centro, senza gravità, apertura radiale, testo rivolto al pubblico, zona sicura e luminosità
 - 8 palette, tra cui viola/verde/oro Rêve-llion e il tricolore romeno
